@@ -12,7 +12,6 @@ from util.mpi import mpi_average
 from util.pytorch import optimizer_cuda, count_parameters, \
     compute_gradient_norm, compute_weight_norm, sync_networks, sync_grads, \
     obs2tensor, to_tensor
-from env.action_spec import ActionSpec
 
 
 class PPOAgent(BaseAgent):
