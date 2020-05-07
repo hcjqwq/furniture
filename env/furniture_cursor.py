@@ -3,10 +3,12 @@
 from collections import OrderedDict
 
 import numpy as np
+import gym.spaces
 
 from env.furniture import FurnitureEnv
 import env.transform_utils as T
 from util.logger import logger
+
 
 class FurnitureCursorEnv(FurnitureEnv):
     """
@@ -47,7 +49,11 @@ class FurnitureCursorEnv(FurnitureEnv):
         ob_space = super().observation_space
 
         if self._robot_ob:
-            ob_space['robot_ob'] = [(3 + 1) * 2]
+            ob_space.spaces["robot_ob"] = gym.spaces.Box(
+                low=-np.inf,
+                high=np.inf,
+                shape=((3 + 1) * 2,),
+            )
 
         return ob_space
 
