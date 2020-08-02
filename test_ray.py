@@ -120,7 +120,7 @@ ray.init(num_cpus=parsed.num_workers, num_gpus=int(parsed.gpu is not None))
 def stopper(trial_id, result):
     success = result["custom_metrics"]["phase_mean"] >= 5
     earlystop = (
-        result["timesteps_total"] > 1000000
+        result["timesteps_total"] > 500000
         and result["custom_metrics"]["phase_max"] < 1
     )
     return success or earlystop
