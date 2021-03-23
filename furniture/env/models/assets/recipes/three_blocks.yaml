@@ -1,10 +1,10 @@
 # xyz parameters
-fine_magnitude: 4
-z_finedist: 0.1                  # distance between connsites at which to start fine adjustment
+fine_magnitude: 1
+z_finedist: 0.03                  # distance between connsites at which to start fine adjustment
 z_conn_dist: 0.0                 # distance between connsites at which to connect
 lat_magnitude: 20           # keep movespeed constant at 0.025
 eps: 0.01                      # max acceptable x,y,z difference
-eps_fine: 0.001                # max acceptable x,y,z difference
+eps_fine: 0.002                # max acceptable x,y,z difference
 # rot parameters
 rot_magnitude: 0.4
 rot_eps: 0.05
@@ -25,9 +25,8 @@ site_recipe:
 
 grip_init_pos:
     -
-      - [0, 0, 0.2]
     -
-      - [0, 0, 0.25]
+      - [0, 0, 0, 0.25]
 
 waypoints:
     -
@@ -37,9 +36,7 @@ waypoints:
 
 nogrip_safepos:
     -
-      - [0, 0, 0.05]
     -
-      - [0, 0, 0.05]
 
 grip_angles:
     -
