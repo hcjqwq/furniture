@@ -1,9 +1,9 @@
 <mujoco model="table_torsby_1549">
   <custom>
-    <numeric data="0.06762 0.214951 0.009789 1 0 0 0" name="0_part0_initpos" />
-    <numeric data="0.022888 -0.22714 0.002904 0 0 -1 0" name="3_part3_initpos" />
-    <numeric data="0.653362 0.202809 0.009636 0.707105 -0.000293 -0.707108 -0.000293" name="2_part2_initpos" />
-    <numeric data="-0.544775 0.237335 0.009636 -0.000293 -0.707105 0.000293 -0.707105" name="1_part1_initpos" />
+    <numeric data="0.076543 0.268932 0.009789 1 0 0 0" name="0_part0_initpos" />
+    <numeric data="0.009445 -0.394204 0.002904 0 0 -1 0" name="3_part3_initpos" />
+    <numeric data="0.955156 0.250719 0.009636 0.707105 -0.000293 -0.707108 -0.000293" name="2_part2_initpos" />
+    <numeric data="-0.842049 0.302508 0.009636 -0.000293 -0.707105 0.000293 -0.707105" name="1_part1_initpos" />
   </custom>
   <asset>
     <mesh file="table_torsby_1549/0.stl" name="part0" scale="0.00044 0.00044 0.00044" />

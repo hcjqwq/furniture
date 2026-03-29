@@ -1,10 +1,10 @@
 <mujoco model="table_jokkmokk_0694">
   <custom>
-    <numeric data="-0.183242 0.295976 0.00632 0.497546 0.497546 -0.502442 -0.502442" name="0_part0_initpos" />
-    <numeric data="0.03622 -0.04547 0.014945 -0.0 -0.999937 0.011244 -0.0" name="4_part4_initpos" />
-    <numeric data="-0.194497 0.180137 0.00632 0.707107 -1e-06 -0.707107 -1e-06" name="3_part3_initpos" />
-    <numeric data="0.270455 0.311452 0.006183 0.707022 0.010928 0.707022 -0.010928" name="2_part2_initpos" />
-    <numeric data="0.257998 0.193538 0.00632 0.501724 0.501724 -0.498271 -0.49827" name="1_part1_initpos" />
+    <numeric data="-0.293556 0.350401 0.00632 0.497546 0.497546 -0.502442 -0.502442" name="0_part0_initpos" />
+    <numeric data="0.035637 -0.161768 0.014945 -0.0 -0.999937 0.011244 -0.0" name="4_part4_initpos" />
+    <numeric data="-0.310439 0.176642 0.00632 0.707107 -1e-06 -0.707107 -1e-06" name="3_part3_initpos" />
+    <numeric data="0.386989 0.373615 0.006183 0.707022 0.010928 0.707022 -0.010928" name="2_part2_initpos" />
+    <numeric data="0.368304 0.196744 0.00632 0.501724 0.501724 -0.498271 -0.49827" name="1_part1_initpos" />
   </custom>
   <asset>
     <mesh file="table_jokkmokk_0694/0.stl" name="part0" scale="0.0005 0.0005 0.0005" />

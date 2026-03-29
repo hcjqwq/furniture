@@ -1,15 +1,15 @@
 <mujoco model="bookcase_agerum_0006">
   <custom>
-    <numeric data="0.424249 0.27183 0.01267 0.707107 0.0 -0.707107 -0.0" name="0_part0_initpos" />
-    <numeric data="0.065642 -0.058725 0.00626 0.0 1.0 0.0 0.0" name="9_part9_initpos" />
-    <numeric data="-0.443256 0.052999 0.0063 0.707107 0.0 0.707107 0.0" name="8_part8_initpos" />
-    <numeric data="0.521462 -0.055008 0.00632 -0.707107 -0.0 0.707107 -0.0" name="7_part7_initpos" />
-    <numeric data="-0.430766 0.333003 0.00632 1.0 0.0 0.0 0.0" name="6_part6_initpos" />
-    <numeric data="-0.454857 -0.310557 0.00156 0.0 0.0 -0.707107 -0.707107" name="5_part5_initpos" />
-    <numeric data="0.058187 0.242598 0.0063 0.0 1.0 0.0 0.0" name="4_part4_initpos" />
-    <numeric data="0.427126 0.340304 0.01267 -0.707107 0.0 0.707107 0.0" name="3_part3_initpos" />
-    <numeric data="0.424231 0.179422 0.01267 0.707107 -0.0 -0.707107 0.0" name="2_part2_initpos" />
-    <numeric data="0.424084 0.41124 0.01267 0.492237 -0.492237 -0.507644 0.507645" name="1_part1_initpos" />
+    <numeric data="0.585568 0.337390 0.01267 0.707107 0.0 -0.707107 -0.0" name="0_part0_initpos" />
+    <numeric data="0.047658 -0.158443 0.00626 0.0 1.0 0.0 0.0" name="9_part9_initpos" />
+    <numeric data="-0.715689 0.009143 0.0063 0.707107 0.0 0.707107 0.0" name="8_part8_initpos" />
+    <numeric data="0.731388 -0.152867 0.00632 -0.707107 -0.0 0.707107 -0.0" name="7_part7_initpos" />
+    <numeric data="-0.696954 0.429149 0.00632 1.0 0.0 0.0 0.0" name="6_part6_initpos" />
+    <numeric data="-0.733091 -0.536191 0.00156 0.0 0.0 -0.707107 -0.707107" name="5_part5_initpos" />
+    <numeric data="0.036475 0.293542 0.0063 0.0 1.0 0.0 0.0" name="4_part4_initpos" />
+    <numeric data="0.589884 0.440101 0.01267 -0.707107 0.0 0.707107 0.0" name="3_part3_initpos" />
+    <numeric data="0.585541 0.198778 0.01267 0.707107 -0.0 -0.707107 0.0" name="2_part2_initpos" />
+    <numeric data="0.585321 0.546505 0.01267 0.492237 -0.492237 -0.507644 0.507645" name="1_part1_initpos" />
   </custom>
   <asset>
     <mesh file="bookcase_agerum_0006/0.stl" name="part0" scale="0.0005 0.0005 0.0005" />

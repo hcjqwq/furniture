@@ -1,11 +1,11 @@
 <mujoco model="bookcase_besta_0172">
   <custom>
-    <numeric data="-0.026918 0.356857 0.00147 -0.706121 -0.706121 -0.037332 -0.037332" name="0_part0_initpos" />
-    <numeric data="-0.040059 0.063892 0.01888 0.999678 -0.0 -0.0 -0.025373" name="5_part5_initpos" />
-    <numeric data="-0.01648 -0.256981 0.00622 0.999997 -0.0 -0.0 -0.002593" name="4_part4_initpos" />
-    <numeric data="0.342087 0.383471 0.00603 0.5 0.5 0.5 -0.5" name="3_part3_initpos" />
-    <numeric data="0.347707 0.027033 0.011743 1.3e-05 -0.707105 0.707109 1.3e-05" name="2_part2_initpos" />
-    <numeric data="-0.420346 0.066419 0.006133 0.706873 0.018162 -0.706874 0.018162" name="1_part1_initpos" />
+    <numeric data="-0.055876 0.481895 0.00147 -0.706121 -0.706121 -0.037332 -0.037332" name="0_part0_initpos" />
+    <numeric data="-0.075588 0.042447 0.01888 0.999678 -0.0 -0.0 -0.025373" name="5_part5_initpos" />
+    <numeric data="-0.040219 -0.438862 0.00622 0.999997 -0.0 -0.0 -0.002593" name="4_part4_initpos" />
+    <numeric data="0.497631 0.521816 0.00603 0.5 0.5 0.5 -0.5" name="3_part3_initpos" />
+    <numeric data="0.506061 -0.012841 0.011743 1.3e-05 -0.707105 0.707109 1.3e-05" name="2_part2_initpos" />
+    <numeric data="-0.646018 0.046238 0.006133 0.706873 0.018162 -0.706874 0.018162" name="1_part1_initpos" />
   </custom>
   <asset>
     <mesh file="bookcase_besta_0172/0.stl" name="part0" scale="0.001 0.001 0.001" />

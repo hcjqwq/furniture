@@ -1,10 +1,10 @@
 <mujoco model="table_expedit_0387">
   <custom>
-    <numeric data="-0.400818 0.127761 0.008994 0.707107 0.707107 8e-06 8e-06" name="0_part0_initpos" />
-    <numeric data="0.020766 0.094296 0.011097 0.0 -0.707107 -0.707107 -0.0" name="4_part4_initpos" />
-    <numeric data="0.015068 -0.1385 0.004245 0.496043 -0.503926 -0.496043 -0.503926" name="3_part3_initpos" />
-    <numeric data="0.039395 0.347111 0.004245 0.704557 0.0 0.0 0.709648" name="2_part2_initpos" />
-    <numeric data="0.420977 0.113244 0.00889 -7.8e-05 7.8e-05 -0.707107 0.707107" name="1_part1_initpos" />
+    <numeric data="-0.610766 0.137250 0.008994 0.707107 0.707107 8e-06 8e-06" name="0_part0_initpos" />
+    <numeric data="0.021610 0.087053 0.011097 0.0 -0.707107 -0.707107 -0.0" name="4_part4_initpos" />
+    <numeric data="0.013063 -0.262141 0.004245 0.496043 -0.503926 -0.496043 -0.503926" name="3_part3_initpos" />
+    <numeric data="0.049554 0.466275 0.004245 0.704557 0.0 0.0 0.709648" name="2_part2_initpos" />
+    <numeric data="0.621927 0.115475 0.00889 -7.8e-05 7.8e-05 -0.707107 0.707107" name="1_part1_initpos" />
   </custom>
   <asset>
     <mesh file="table_expedit_0387/0.stl" name="part0" scale="0.009 0.009 0.009" />

@@ -1,0 +1,67 @@
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+[37m[2026-03-23 16:32:18,676] This is the launch string /home/hl_20/furni/furniture/binary/Furniture.x86_64[0m
+[37m[2026-03-23 16:32:18,682] Unity remote connecting to 1050[0m
+[37m[2026-03-23 16:32:18,682] now connecting to 1050[0m
+[37m[2026-03-23 16:32:18,683] [Errno 111] Connection refused[0m
+[37m[2026-03-23 16:32:19,684] now connecting to 1050[0m
+[37m[2026-03-23 16:32:19,684] [Errno 111] Connection refused[0m
+[37m[2026-03-23 16:32:20,686] now connecting to 1050[0m
+[37m[2026-03-23 16:32:20,686] [Errno 111] Connection refused[0m
+[37m[2026-03-23 16:32:10,684] now connecting to 1050[0m
+[37m[2026-03-23 16:32:10,684] [Errno 111] Connection refused[0m
+[37m[2026-03-23 16:32:11,685] now connecting to 1050[0m
+[37m[2026-03-23 16:32:11,686] [Errno 111] Connection refused[0m
+[37m[2026-03-23 16:32:12,687] now connecting to 1050[0m
+[37m[2026-03-23 16:32:12,687] [Errno 111] Connection refused[0m
+[37m[2026-03-23 16:32:13,688] now connecting to 1050[0m
+[37m[2026-03-23 16:32:13,688] [Errno 111] Connection refused[0m
+[37m[2026-03-23 16:32:14,689] now connecting to 1050[0m
+[37m[2026-03-23 16:32:14,689] [Errno 111] Connection refused[0m
+[37m[2026-03-23 16:32:26,810] Unity remote connected to 1050[0m
+[VLM] step 1/20
+[VLM] removed=[] remaining=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+[VLM] remove_part_id=8 connected_part_ids=[2]
+[VLM] step_done=1 removed_now=8 removed_total=1
+[VLM] step 2/20
+[VLM] removed=[8] remaining=[1, 2, 3, 4, 5, 6, 7, 9, 10]
+[VLM] remove_part_id=10 connected_part_ids=[2]
+[VLM] step_done=2 removed_now=10 removed_total=2
+[VLM] step 3/20
+[VLM] removed=[8, 10] remaining=[1, 2, 3, 4, 5, 6, 7, 9]
+[VLM] remove_part_id=4 connected_part_ids=[2]
+[VLM] step_done=3 removed_now=4 removed_total=3
+[VLM] step 4/20
+[VLM] removed=[4, 8, 10] remaining=[1, 2, 3, 5, 6, 7, 9]
+[VLM] remove_part_id=1 connected_part_ids=[9]
+[VLM] step_done=4 removed_now=1 removed_total=4
+[VLM] step 5/20
+[VLM] removed=[1, 4, 8, 10] remaining=[2, 3, 5, 6, 7, 9]
+[VLM] remove_part_id=9 connected_part_ids=[2]
+[VLM] step_done=5 removed_now=9 removed_total=5
+[VLM] step 6/20
+[VLM] removed=[1, 4, 8, 9, 10] remaining=[2, 3, 5, 6, 7]
+[VLM] remove_part_id=7 connected_part_ids=[2]
+[VLM] step_done=6 removed_now=7 removed_total=6
+[VLM] step 7/20
+[VLM] removed=[1, 4, 7, 8, 9, 10] remaining=[2, 3, 5, 6]
+[VLM] remove_part_id=3 connected_part_ids=[2]
+[VLM] step_done=7 removed_now=3 removed_total=7
+[VLM] step 8/20
+[VLM] removed=[1, 3, 4, 7, 8, 9, 10] remaining=[2, 5, 6]
+[VLM] remove_part_id=6 connected_part_ids=[2]
+[VLM] step_done=8 removed_now=6 removed_total=8
+[VLM] step 9/20
+[VLM] removed=[1, 3, 4, 6, 7, 8, 9, 10] remaining=[2, 5]
+[VLM] remove_part_id=5 connected_part_ids=[2]
+[VLM] step_done=9 removed_now=5 removed_total=9
+[VLM] step 10/20
+[VLM] removed=[1, 3, 4, 5, 6, 7, 8, 9, 10] remaining=[2]
+[VLM] remove_part_id=2 connected_part_ids=[]
+[VLM] step_done=10 removed_now=2 removed_total=10
+[VLM] step 11/20
+[VLM] all parts removed, stopping
+{"removed_part_ids": [8, 10, 4, 1, 9, 7, 3, 6, 5, 2], "steps_dir": "render_image/bookcase_expedit_0373/vlm/20260323_163217_medium/steps", "parts_2view": "render_image/bookcase_expedit_0373/vlm/20260323_163217_medium/parts_2view.png", "assembled_2view_initial": "render_image/bookcase_expedit_0373/vlm/20260323_163217_medium/assembled_2view.png"}
+pybullet build time: Feb 21 2026 17:00:44

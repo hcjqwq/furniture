@@ -220,16 +220,75 @@ class MujocoXMLObject(MujocoXML, MujocoObject):
             visual.append(ET.Element("site", attrib=template))
         return visual
 
-    def hide_visualization(self):
+    def hide_visualization(self, parts=None):
+        """
+        隐藏指定零件列表的可视 geom
+        :param parts: list of part names, e.g. ["0_part0", "3_part3"]
+                    如果为 None，则默认处理所有带 "_part" 的 body
+        """
         for body in self.root.find("worldbody"):
-            if "name" in body.attrib and "_part" in body.attrib["name"]:
-                for child in body.getiterator():
-                    if child.tag == "site" and "name" in child.attrib:
-                        if "conn_site" not in child.attrib["name"]:
-                            child.attrib["rgba"] = "0 0 0 0"
-                    elif child.tag == "geom" and "name" in child.attrib:
-                        if "noviz" in child.attrib["name"]:
-                            child.attrib["rgba"] = "0 0 0 0"
+            if "name" not in body.attrib:
+                continue
+
+            body_name = body.attrib["name"]
+
+            if "_part" not in body_name:
+                continue
+
+            # 遍历 site
+            for child in body.iter():
+                if child.tag == "site" and "name" in child.attrib:
+                    if "conn_site" not in child.attrib["name"]:
+                        child.attrib["rgba"] = "0 0 0 0"
+
+            for site in list(body):
+                if site.tag == "site" and "conn_site" in site.attrib.get("name", "") and (parts is None or body_name in parts):
+                    body.remove(site)
+
+            for geom in list(body):
+                if geom.tag == "geom" and "name" in geom.attrib:
+                    if "noviz" not in geom.attrib["name"]:
+                      if parts is not None and body_name in parts:
+                        body.remove(geom)
+                    else:
+                        geom.attrib["rgba"] = "0 0 0 0"
+
+    def sort_parts(self, part_names):
+        """
+        part_names: list of body names, e.g. ["0_part0", "3_part3"]
+        返回按 z + noviz_z - noviz_size_z/2 排序后的名字列表
+        """
+        worldbody = self.root.find("worldbody")
+        sort_list = []
+
+        for name in part_names:
+            # 找到对应的 body
+            body = worldbody.find(f'body[@name="{name}"]')
+            if body is None:
+                continue
+
+            body_pos = body.attrib.get("pos", "0 0 0").split()
+            body_z = float(body_pos[2])
+
+            noviz_z = 0
+            noviz_size_z = 0
+            for geom in body.findall("geom"):
+                if "noviz" in geom.attrib.get("name", ""):
+                    geom_pos = geom.attrib.get("pos", "0 0 0").split()
+                    noviz_z = float(geom_pos[2])
+                    geom_size = geom.attrib.get("size", "0 0 0").split()
+                    if len(geom_size)==3:
+                        noviz_size_z = float(geom_size[2])
+                    else :
+                        noviz_size_z = 0
+                    break
+
+            sort_value = body_z + noviz_z - noviz_size_z / 2
+            sort_list.append((sort_value, name))
+
+        # 按 sort_value 排序
+        sort_list.sort(key=lambda x: x[0])
+        return [name for _, name in sort_list]
 
     def fix_rel_path(self):
         for mesh in self.root.find("asset"):
@@ -253,7 +312,7 @@ class MujocoXMLObject(MujocoXML, MujocoObject):
             if level and (not elem.tail or not elem.tail.strip()):
                 elem.tail = i
 
-    def set_init_qpos(self, qpos):
+    def set_init_qpos(self, qpos): #初始位置
         # see custom numeric tag in mujoco xml reference
         numerics = self.root.find("custom")
         if numerics is None:

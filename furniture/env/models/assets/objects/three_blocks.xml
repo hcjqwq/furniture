@@ -1,8 +1,8 @@
 <mujoco model="three_blocks">
   <custom>
-    <numeric data="-0.25 0.0 0.030073 1.0 0.0 0.0 0.0" name="1_block_l_initpos" />
-    <numeric data=" -0.05 0.0 0.030073 1.0 0.0 0.0 0.0" name="2_block_m_initpos" />
-    <numeric data=" 0.25 0.0 0.030073 1.0 0.0 0.0 0.0" name="3_block_r_initpos" />
+    <numeric data="-0.366667 0.000000 0.030073 1.0 0.0 0.0 0.0" name="1_block_l_initpos" />
+    <numeric data="-0.066667 0.000000 0.030073 1.0 0.0 0.0 0.0" name="2_block_m_initpos" />
+    <numeric data="0.383333 0.000000 0.030073 1.0 0.0 0.0 0.0" name="3_block_r_initpos" />
   </custom>
   <asset>
     <texture file="../textures/light-wood.png" name="tex-light-wood" type="2d" />

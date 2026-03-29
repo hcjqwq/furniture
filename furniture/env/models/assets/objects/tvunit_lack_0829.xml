@@ -1,13 +1,13 @@
 <mujoco model="tvunit_lack_0829">
   <custom>
-    <numeric data="0.26089 -0.240639 0.01521 0.499478 -0.500522 -0.499478 -0.500522" name="0_part0_initpos" />
-    <numeric data="0.311578 0.061012 0.020513 0.0 -1.0 0.000384 0.0" name="7_part7_initpos" />
-    <numeric data="-0.185525 0.337753 0.01521 0.493568 0.506351 0.493568 -0.506351" name="6_part6_initpos" />
-    <numeric data="-0.195727 -0.028723 0.020067 -0.0 -0.707056 -0.707157 -0.0" name="5_part5_initpos" />
-    <numeric data="0.148198 0.350031 0.01521 0.707107 0.0 -0.707107 0.0" name="4_part4_initpos" />
-    <numeric data="0.552606 0.369512 0.01521 0.707107 -0.0 -0.707107 -0.0" name="3_part3_initpos" />
-    <numeric data="0.424874 0.365065 0.01521 0.707106 0.000731 -0.707106 0.000731" name="2_part2_initpos" />
-    <numeric data="0.283024 0.357894 0.01521 0.707107 0.0005 -0.707107 0.0005" name="1_part1_initpos" />
+    <numeric data="0.291340 -0.459203 0.01521 0.499478 -0.500522 -0.499478 -0.500522" name="0_part0_initpos" />
+    <numeric data="0.367372 -0.006726 0.020513 0.0 -1.0 0.000384 0.0" name="7_part7_initpos" />
+    <numeric data="-0.378282 0.408385 0.01521 0.493568 0.506351 0.493568 -0.506351" name="6_part6_initpos" />
+    <numeric data="-0.393585 -0.141329 0.020067 -0.0 -0.707056 -0.707157 -0.0" name="5_part5_initpos" />
+    <numeric data="0.122302 0.426802 0.01521 0.707107 0.0 -0.707107 0.0" name="4_part4_initpos" />
+    <numeric data="0.728914 0.456024 0.01521 0.707107 -0.0 -0.707107 -0.0" name="3_part3_initpos" />
+    <numeric data="0.537316 0.449353 0.01521 0.707106 0.000731 -0.707106 0.000731" name="2_part2_initpos" />
+    <numeric data="0.324541 0.438597 0.01521 0.707107 0.0005 -0.707107 0.0005" name="1_part1_initpos" />
   </custom>
   <asset>
     <mesh file="tvunit_lack_0829/0.stl" name="part0" scale="0.0008 0.0008 0.0008" />

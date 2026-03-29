@@ -1,0 +1,39 @@
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+[37m[2026-03-23 04:38:08,602] This is the launch string /home/hl_20/furni/furniture/binary/Furniture.x86_64[0m
+[37m[2026-03-23 04:38:08,607] Unity remote connecting to 1050[0m
+[37m[2026-03-23 04:38:08,607] now connecting to 1050[0m
+[37m[2026-03-23 04:38:08,607] [Errno 111] Connection refused[0m
+[37m[2026-03-23 04:38:09,609] now connecting to 1050[0m
+[37m[2026-03-23 04:38:09,609] [Errno 111] Connection refused[0m
+[37m[2026-03-23 04:38:10,611] now connecting to 1050[0m
+[37m[2026-03-23 04:38:10,611] [Errno 111] Connection refused[0m
+[37m[2026-03-23 04:38:11,613] now connecting to 1050[0m
+[37m[2026-03-23 04:38:11,613] [Errno 111] Connection refused[0m
+[37m[2026-03-23 04:38:12,614] now connecting to 1050[0m
+[37m[2026-03-23 04:38:12,614] [Errno 111] Connection refused[0m
+[37m[2026-03-23 04:38:13,616] now connecting to 1050[0m
+[37m[2026-03-23 04:38:13,616] [Errno 111] Connection refused[0m
+[37m[2026-03-23 04:38:14,618] now connecting to 1050[0m
+[37m[2026-03-23 04:38:14,618] [Errno 111] Connection refused[0m
+[37m[2026-03-23 04:38:20,386] Unity remote connected to 1050[0m
+Traceback (most recent call last):
+  File "/home/hl_20/furni/furniture/furniture/gen.py", line 89, in render_unity_states_optimized
+    env.reset(background="Lab")
+  File "/home/hl_20/furni/furniture/furniture/env/furniture.py", line 329, in reset
+    self._reset(furniture_id=furniture_id, background=background)
+  File "/home/hl_20/furni/furniture/furniture/env/furniture_cursor.py", line 80, in _reset
+    super()._reset(furniture_id, background)
+  File "/home/hl_20/furni/furniture/furniture/env/furniture.py", line 1425, in _reset
+    self._reset_internal()
+  File "/home/hl_20/furni/furniture/furniture/env/furniture.py", line 1827, in _reset_internal
+    self._load_recipe()
+  File "/home/hl_20/furni/furniture/furniture/env/furniture.py", line 2107, in _load_recipe
+    self._site_recipe = self._recipe["site_recipe"]
+KeyError: 'site_recipe'
+
+[启动 Unity] 正在加载家具: table_bjorkudden_0206 (manual=False)
+  [严重错误] 家具 table_bjorkudden_0206 渲染失败: 'site_recipe'
+pybullet build time: Feb 21 2026 17:00:44

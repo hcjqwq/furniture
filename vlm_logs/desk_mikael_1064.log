@@ -1,0 +1,43 @@
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+[37m[2026-03-23 19:01:34,722] This is the launch string /home/hl_20/furni/furniture/binary/Furniture.x86_64[0m
+[37m[2026-03-23 19:01:34,727] Unity remote connecting to 1050[0m
+[37m[2026-03-23 19:01:34,727] now connecting to 1050[0m
+[37m[2026-03-23 19:01:34,727] [Errno 111] Connection refused[0m
+[37m[2026-03-23 19:01:35,729] now connecting to 1050[0m
+[37m[2026-03-23 19:01:35,729] [Errno 111] Connection refused[0m
+[37m[2026-03-23 19:01:36,730] now connecting to 1050[0m
+[37m[2026-03-23 19:01:36,731] [Errno 111] Connection refused[0m
+[37m[2026-03-23 19:01:37,740] now connecting to 1050[0m
+[37m[2026-03-23 19:01:37,740] [Errno 111] Connection refused[0m
+[37m[2026-03-23 19:01:38,741] now connecting to 1050[0m
+[37m[2026-03-23 19:01:38,742] [Errno 111] Connection refused[0m
+[37m[2026-03-23 19:01:39,743] now connecting to 1050[0m
+[37m[2026-03-23 19:01:39,743] [Errno 111] Connection refused[0m
+[37m[2026-03-23 19:01:40,745] now connecting to 1050[0m
+[37m[2026-03-23 19:01:40,745] [Errno 111] Connection refused[0m
+[37m[2026-03-23 19:01:41,746] now connecting to 1050[0m
+[37m[2026-03-23 19:01:41,747] [Errno 111] Connection refused[0m
+[37m[2026-03-23 19:01:53,624] Unity remote connected to 1050[0m
+[VLM] step 1/20
+[VLM] removed=[] remaining=[1, 2, 3, 4]
+[VLM] remove_part_id=3 connected_part_ids=[1, 2, 4]
+[VLM] step_done=1 removed_now=3 removed_total=1
+[VLM] step 2/20
+[VLM] removed=[3] remaining=[1, 2, 4]
+[VLM] remove_part_id=2 connected_part_ids=[1, 4]
+[VLM] step_done=2 removed_now=2 removed_total=2
+[VLM] step 3/20
+[VLM] removed=[2, 3] remaining=[1, 4]
+[VLM] remove_part_id=4 connected_part_ids=[1]
+[VLM] step_done=3 removed_now=4 removed_total=3
+[VLM] step 4/20
+[VLM] removed=[2, 3, 4] remaining=[1]
+[VLM] remove_part_id=1 connected_part_ids=[]
+[VLM] step_done=4 removed_now=1 removed_total=4
+[VLM] step 5/20
+[VLM] all parts removed, stopping
+{"removed_part_ids": [3, 2, 4, 1], "steps_dir": "render_image/desk_mikael_1064/vlm/20260323_190134_medium/steps", "parts_2view": "render_image/desk_mikael_1064/vlm/20260323_190134_medium/parts_2view.png", "assembled_2view_initial": "render_image/desk_mikael_1064/vlm/20260323_190134_medium/assembled_2view.png"}
+pybullet build time: Feb 21 2026 17:00:44

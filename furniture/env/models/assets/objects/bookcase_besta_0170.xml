@@ -1,14 +1,14 @@
 <mujoco model="bookcase_besta_0170">
   <custom>
-    <numeric data="-0.070591 0.012523 0.00199 0.706958 -0.706958 0.014498 -0.014498" name="0_part0_initpos" />
-    <numeric data="-0.080256 -0.258595 0.00632 0.0 -0.999986 0.005202 0.0" name="8_part8_initpos" />
-    <numeric data="0.274967 -0.272335 0.00632 0.0 -0.999928 -0.012017 0.0" name="7_part7_initpos" />
-    <numeric data="0.259821 0.02173 0.00584 0.707029 -0.010492 0.707029 0.010492" name="6_part6_initpos" />
-    <numeric data="-0.404145 0.315825 0.00632 0.706995 -0.012561 -0.706995 -0.012561" name="5_part5_initpos" />
-    <numeric data="-0.40188 -0.275617 0.01267 0.5 -0.5 -0.5 -0.5" name="4_part4_initpos" />
-    <numeric data="0.078748 0.33359 0.01024 0.999926 -0.0 -0.0 -0.012148" name="3_part3_initpos" />
-    <numeric data="0.571399 0.008153 0.01025 -0.0 -0.696823 -0.717243 0.0" name="2_part2_initpos" />
-    <numeric data="-0.424892 0.026808 0.00199 0.707105 -0.707105 0.001613 -0.001613" name="1_part1_initpos" />
+    <numeric data="-0.094952 0.023669 0.00199 0.706958 -0.706958 0.014498 -0.014498" name="0_part0_initpos" />
+    <numeric data="-0.109449 -0.383008 0.00632 0.0 -0.999986 0.005202 0.0" name="8_part8_initpos" />
+    <numeric data="0.423385 -0.403618 0.00632 0.0 -0.999928 -0.012017 0.0" name="7_part7_initpos" />
+    <numeric data="0.400666 0.037479 0.00584 0.707029 -0.010492 0.707029 0.010492" name="6_part6_initpos" />
+    <numeric data="-0.595283 0.478622 0.00632 0.706995 -0.012561 -0.706995 -0.012561" name="5_part5_initpos" />
+    <numeric data="-0.591885 -0.408541 0.01267 0.5 -0.5 -0.5 -0.5" name="4_part4_initpos" />
+    <numeric data="0.129057 0.505269 0.01024 0.999926 -0.0 -0.0 -0.012148" name="3_part3_initpos" />
+    <numeric data="0.868033 0.017114 0.01025 -0.0 -0.696823 -0.717243 0.0" name="2_part2_initpos" />
+    <numeric data="-0.626403 0.045096 0.00199 0.707105 -0.707105 0.001613 -0.001613" name="1_part1_initpos" />
   </custom>
   <asset>
     <mesh file="bookcase_besta_0170/0.stl" name="part0" scale="0.0005 0.0005 0.0005" />

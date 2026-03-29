@@ -1,11 +1,11 @@
 <mujoco model="shelf_ivar_0678">
   <custom>
-    <numeric data="-0.000755 0.072044 0.009075 0.5 -0.5 0.5 -0.5" name="0_part0_initpos" />
-    <numeric data="-0.254231 -0.080677 0.06297 1.0 -0.0 0.0 0.0" name="1_part1_initpos" />
-    <numeric data="-0.10745 0.201858 0.063073 -6e-06 0.0 -0.0 -1.0" name="2_part2_initpos" />
-    <numeric data="0.045981 -0.080604 0.06297 1.0 -0.0 0.0 -6e-06" name="3_part3_initpos" />
-    <numeric data="0.197653 0.207511 0.06297 1e-06 0.0 0.0 -1.0" name="4_part4_initpos" />
-    <numeric data="0.348056 -0.070529 0.06297 1.0 -0.0 -0.0 7e-06" name="5_part5_initpos" />
+    <numeric data="-0.020237 0.087266 0.009075 0.5 -0.5 0.5 -0.5" name="0_part0_initpos" />
+    <numeric data="-0.400451 -0.141816 0.06297 1.0 -0.0 0.0 0.0" name="1_part1_initpos" />
+    <numeric data="-0.180280 0.281987 0.063073 -6e-06 0.0 -0.0 -1.0" name="2_part2_initpos" />
+    <numeric data="0.049867 -0.141706 0.06297 1.0 -0.0 0.0 -6e-06" name="3_part3_initpos" />
+    <numeric data="0.277375 0.290466 0.06297 1e-06 0.0 0.0 -1.0" name="4_part4_initpos" />
+    <numeric data="0.502980 -0.126594 0.06297 1.0 -0.0 -0.0 7e-06" name="5_part5_initpos" />
   </custom>
   <asset>
     <mesh file="shelf_ivar_0678/box.stl" name="box_mesh" scale="0.0005 0.0005 0.0005" />

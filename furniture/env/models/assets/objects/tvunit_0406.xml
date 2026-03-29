@@ -1,10 +1,10 @@
 <mujoco model="tvunit_0406">
   <custom>
-    <numeric data="-0.384165 0.272905 0.00497 0.999971 0.0 0.0 -0.007619" name="0_part0_initpos" />
-    <numeric data="-0.33085 -0.206251 0.00497 0.99999 -0.0 0.0 -0.004369" name="1_part1_initpos" />
-    <numeric data="0.554654 -0.223251 0.005073 0.707103 -0.002217 0.707103 0.002217" name="2_part2_initpos" />
-    <numeric data="0.21867 -0.208788 0.00497 0.707105 0.001443 0.707105 -0.001443" name="3_part3_initpos" />
-    <numeric data="0.47408 0.258903 0.00497 -0.0 -0.999894 0.014558 -0.0" name="4_part4_initpos" />
+    <numeric data="-0.629486 0.420006 0.00497 0.999971 0.0 0.0 -0.007619" name="0_part0_initpos" />
+    <numeric data="-0.549514 -0.298728 0.00497 0.99999 -0.0 0.0 -0.004369" name="1_part1_initpos" />
+    <numeric data="0.778742 -0.324228 0.005073 0.707103 -0.002217 0.707103 0.002217" name="2_part2_initpos" />
+    <numeric data="0.274766 -0.302534 0.00497 0.707105 0.001443 0.707105 -0.001443" name="3_part3_initpos" />
+    <numeric data="0.657881 0.399003 0.00497 -0.0 -0.999894 0.014558 -0.0" name="4_part4_initpos" />
   </custom>
   <asset>
     <mesh file="tvunit_0406/botplane.stl" name="0_part0" scale="0.001 0.001 0.001" />

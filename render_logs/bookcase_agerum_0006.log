@@ -1,0 +1,28 @@
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+[37m[2026-03-23 02:36:41,604] This is the launch string /home/hl_20/furni/furniture/binary/Furniture.x86_64[0m
+[37m[2026-03-23 02:36:41,608] Unity remote connecting to 1050[0m
+[37m[2026-03-23 02:36:41,609] now connecting to 1050[0m
+[37m[2026-03-23 02:36:41,609] [Errno 111] Connection refused[0m
+[37m[2026-03-23 02:36:54,162] now connecting to 1050[0m
+[37m[2026-03-23 02:36:54,162] [Errno 111] Connection refused[0m
+[37m[2026-03-23 02:36:43,606] now connecting to 1050[0m
+[37m[2026-03-23 02:36:43,606] [Errno 111] Connection refused[0m
+[37m[2026-03-23 02:36:44,608] now connecting to 1050[0m
+[37m[2026-03-23 02:36:44,608] [Errno 111] Connection refused[0m
+[37m[2026-03-23 02:36:45,610] now connecting to 1050[0m
+[37m[2026-03-23 02:36:45,610] [Errno 111] Connection refused[0m
+[37m[2026-03-23 02:36:46,612] now connecting to 1050[0m
+[37m[2026-03-23 02:36:46,612] [Errno 111] Connection refused[0m
+[37m[2026-03-23 02:36:48,117] Unity remote connected to 1050[0m
+
+[启动 Unity] 正在加载家具: bookcase_agerum_0006 (manual=False)
+  状态切换: parts
+    渲染: parts front 视角
+    渲染: parts side 视角
+  状态切换: assembled
+    渲染: assembled front 视角
+    渲染: assembled side 视角
+pybullet build time: Feb 21 2026 17:00:44

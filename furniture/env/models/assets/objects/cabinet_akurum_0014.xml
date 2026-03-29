@@ -1,13 +1,13 @@
 <mujoco model="cabinet_akurum_0014">
   <custom>
-    <numeric data="-0.488339 -0.082045 0.00251 0.707107 -0.707107 0.0 0.0" name="0_part0_initpos" />
-    <numeric data="0.533952 0.038265 0.00251 0.706964 -0.0 -0.0 0.707249" name="7_part7_initpos" />
-    <numeric data="-0.499216 0.087167 0.00251 0.999792 -0.0 0.0 0.020393" name="6_part6_initpos" />
-    <numeric data="0.041876 0.311137 0.001347 -0.500705 0.500705 -0.499294 0.499294" name="5_part5_initpos" />
-    <numeric data="0.042887 -0.099516 0.002734 0.707047 -0.009217 0.707047 0.009217" name="4_part4_initpos" />
-    <numeric data="0.035125 0.069502 0.002286 0.707107 8e-06 0.707107 -8e-06" name="3_part3_initpos" />
-    <numeric data="0.582547 0.314634 0.002613 0.707086 0.005462 0.707086 -0.005462" name="2_part2_initpos" />
-    <numeric data="0.471348 0.315726 0.00251 0.7071 0.003145 0.7071 -0.003145" name="1_part1_initpos" />
+    <numeric data="-0.777520 -0.182747 0.00251 0.707107 -0.707107 0.0 0.0" name="0_part0_initpos" />
+    <numeric data="0.755917 -0.002282 0.00251 0.706964 -0.0 -0.0 0.707249" name="7_part7_initpos" />
+    <numeric data="-0.793835 0.071071 0.00251 0.999792 -0.0 0.0 0.020393" name="6_part6_initpos" />
+    <numeric data="0.017803 0.407026 0.001347 -0.500705 0.500705 -0.499294 0.499294" name="5_part5_initpos" />
+    <numeric data="0.019319 -0.208953 0.002734 0.707047 -0.009217 0.707047 0.009217" name="4_part4_initpos" />
+    <numeric data="0.007676 0.044574 0.002286 0.707107 8e-06 0.707107 -8e-06" name="3_part3_initpos" />
+    <numeric data="0.828809 0.412272 0.002613 0.707086 0.005462 0.707086 -0.005462" name="2_part2_initpos" />
+    <numeric data="0.662011 0.413910 0.00251 0.7071 0.003145 0.7071 -0.003145" name="1_part1_initpos" />
   </custom>
   <asset>
     <mesh file="cabinet_akurum_0014/0.stl" name="part0" scale="0.0004 0.0004 0.0004" />

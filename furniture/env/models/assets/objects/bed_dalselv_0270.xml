@@ -1,15 +1,15 @@
 <mujoco model="bed_dalselv_0270">
   <custom>
-    <numeric data="-0.100755 0.02183 0.009622 1.0 0.0 0.0 0.0" name="0_part0_initpos" />
-    <numeric data="0.044864 -0.122086 0.009814 0.707093 -0.707093 -0.004354 0.004354" name="9_part9_initpos" />
-    <numeric data="-0.207929 -0.128858 0.009814 0.707033 -0.707033 -0.01023 0.010229" name="8_part8_initpos" />
-    <numeric data="0.270941 -0.036442 0.00949 0.707107 -0.707107 -0.0 -0.0" name="7_part7_initpos" />
-    <numeric data="-0.105714 0.208335 0.004796 0.707107 -0.707107 0.000417 -0.000417" name="6_part6_initpos" />
-    <numeric data="-0.1019 0.299963 0.004796 0.707107 0.707107 -3.5e-05 -3.5e-05" name="5_part5_initpos" />
-    <numeric data="0.165347 0.056731 0.002345 -0.707107 0.0 0.707107 0.0" name="4_part4_initpos" />
-    <numeric data="-0.36839 0.044837 0.007095 -0.707107 0.0 0.707107 0.0" name="3_part3_initpos" />
-    <numeric data="-0.10077 0.104425 0.009487 0.707107 0.0 0.707107 0.0" name="2_part2_initpos" />
-    <numeric data="0.381998 0.246236 0.00491 0.707205 -0.707009 0.0 -0.0" name="1_part1_initpos" />
+    <numeric data="-0.145017 -0.002004 0.009622 1.0 0.0 0.0 0.0" name="0_part0_initpos" />
+    <numeric data="0.073411 -0.217878 0.009814 0.707093 -0.707093 -0.004354 0.004354" name="9_part9_initpos" />
+    <numeric data="-0.305778 -0.228036 0.009814 0.707033 -0.707033 -0.01023 0.010229" name="8_part8_initpos" />
+    <numeric data="0.412527 -0.089412 0.00949 0.707107 -0.707107 -0.0 -0.0" name="7_part7_initpos" />
+    <numeric data="-0.152456 0.277754 0.004796 0.707107 -0.707107 0.000417 -0.000417" name="6_part6_initpos" />
+    <numeric data="-0.146735 0.415196 0.004796 0.707107 0.707107 -3.5e-05 -3.5e-05" name="5_part5_initpos" />
+    <numeric data="0.254136 0.050348 0.002345 -0.707107 0.0 0.707107 0.0" name="4_part4_initpos" />
+    <numeric data="-0.546470 0.032507 0.007095 -0.707107 0.0 0.707107 0.0" name="3_part3_initpos" />
+    <numeric data="-0.145040 0.121889 0.009487 0.707107 0.0 0.707107 0.0" name="2_part2_initpos" />
+    <numeric data="0.579112 0.334605 0.00491 0.707205 -0.707009 0.0 -0.0" name="1_part1_initpos" />
   </custom>
   <asset>
     <mesh file="bed_dalselv_0270/0.stl" name="part0" scale="0.00038 0.00038 0.00038" />

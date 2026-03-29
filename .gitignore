@@ -21,7 +21,7 @@ test.mp4
 recordings
 videos
 demos
-
+render_image
 # Mujoco
 MUJOCO_LOG.TXT
 unity-xml

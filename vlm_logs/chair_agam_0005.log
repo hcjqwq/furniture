@@ -1,0 +1,231 @@
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+[37m[2026-03-23 18:27:06,451] This is the launch string /home/hl_20/furni/furniture/binary/Furniture.x86_64[0m
+[37m[2026-03-23 18:27:06,455] Unity remote connecting to 1050[0m
+[37m[2026-03-23 18:27:06,456] now connecting to 1050[0m
+[37m[2026-03-23 18:27:06,456] [Errno 111] Connection refused[0m
+[37m[2026-03-23 18:27:07,459] now connecting to 1050[0m
+[37m[2026-03-23 18:27:07,459] [Errno 111] Connection refused[0m
+[37m[2026-03-23 18:27:08,460] now connecting to 1050[0m
+[37m[2026-03-23 18:27:08,461] [Errno 111] Connection refused[0m
+[37m[2026-03-23 18:27:09,965] Unity remote connected to 1050[0m
+[VLM] step 1/20
+[VLM] removed=[] remaining=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+[VLM] remove_part_id=9 connected_part_ids=[5, 6, 10]
+[VLM] step_done=1 removed_now=9 removed_total=1
+[VLM] step 2/20
+[VLM] removed=[9] remaining=[1, 2, 3, 4, 5, 6, 7, 8, 10]
+[VLM] remove_part_id=6 connected_part_ids=[7, 10]
+[VLM] step_done=2 removed_now=6 removed_total=2
+[VLM] step 3/20
+[VLM] removed=[6, 9] remaining=[1, 2, 3, 4, 5, 7, 8, 10]
+pybullet build time: Feb 21 2026 17:00:44
+Traceback (most recent call last):
+  File "/home/hl_20/miniconda3/envs/furni/lib/python3.7/site-packages/httpcore/_exceptions.py", line 10, in map_exceptions
+    yield
+  File "/home/hl_20/miniconda3/envs/furni/lib/python3.7/site-packages/httpcore/_backends/sync.py", line 62, in start_tls
+    raise exc
+  File "/home/hl_20/miniconda3/envs/furni/lib/python3.7/site-packages/httpcore/_backends/sync.py", line 58, in start_tls
+    self._sock, server_hostname=server_hostname
+  File "/home/hl_20/miniconda3/envs/furni/lib/python3.7/ssl.py", line 423, in wrap_socket
+    session=session
+  File "/home/hl_20/miniconda3/envs/furni/lib/python3.7/ssl.py", line 870, in _create
+    self.do_handshake()
+  File "/home/hl_20/miniconda3/envs/furni/lib/python3.7/ssl.py", line 1139, in do_handshake
+    self._sslobj.do_handshake()
+OSError: [Errno 0] Error
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/hl_20/miniconda3/envs/furni/lib/python3.7/site-packages/httpx/_transports/default.py", line 60, in map_httpcore_exceptions
+    yield
+  File "/home/hl_20/miniconda3/envs/furni/lib/python3.7/site-packages/httpx/_transports/default.py", line 218, in handle_request
+    resp = self._pool.handle_request(req)
+  File "/home/hl_20/miniconda3/envs/furni/lib/python3.7/site-packages/httpcore/_sync/connection_pool.py", line 262, in handle_request
+    raise exc
+  File "/home/hl_20/miniconda3/envs/furni/lib/python3.7/site-packages/httpcore/_sync/connection_pool.py", line 245, in handle_request
+    response = connection.handle_request(request)
+  File "/home/hl_20/miniconda3/envs/furni/lib/python3.7/site-packages/httpcore/_sync/http_proxy.py", line 299, in handle_request
+    stream = stream.start_tls(**kwargs)
+  File "/home/hl_20/miniconda3/envs/furni/lib/python3.7/site-packages/httpcore/_backends/sync.py", line 62, in start_tls
+    raise exc
+  File "/home/hl_20/miniconda3/envs/furni/lib/python3.7/contextlib.py", line 130, in __exit__
+    self.gen.throw(type, value, traceback)
+  File "/home/hl_20/miniconda3/envs/furni/lib/python3.7/site-packages/httpcore/_exceptions.py", line 14, in map_exceptions
+    raise to_exc(exc) from exc
+httpcore.ConnectError: [Errno 0] Error
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/hl_20/miniconda3/envs/furni/lib/python3.7/site-packages/volcenginesdkarkruntime/_base_client.py", line 557, in _request
+    stream=stream or self._should_stream_response_body(request=request),
+  File "/home/hl_20/miniconda3/envs/furni/lib/python3.7/site-packages/httpx/_client.py", line 905, in send
+    history=[],
+  File "/home/hl_20/miniconda3/envs/furni/lib/python3.7/site-packages/httpx/_client.py", line 932, in _send_handling_auth
+    history=history,
+  File "/home/hl_20/miniconda3/envs/furni/lib/python3.7/site-packages/httpx/_client.py", line 966, in _send_handling_redirects
+    response = self._send_single_request(request)
+  File "/home/hl_20/miniconda3/envs/furni/lib/python3.7/site-packages/httpx/_client.py", line 1002, in _send_single_request
+    response = transport.handle_request(request)
+  File "/home/hl_20/miniconda3/envs/furni/lib/python3.7/site-packages/httpx/_transports/default.py", line 218, in handle_request
+    resp = self._pool.handle_request(req)
+  File "/home/hl_20/miniconda3/envs/furni/lib/python3.7/contextlib.py", line 130, in __exit__
+    self.gen.throw(type, value, traceback)
+  File "/home/hl_20/miniconda3/envs/furni/lib/python3.7/site-packages/httpx/_transports/default.py", line 77, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.ConnectError: [Errno 0] Error
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/hl_20/miniconda3/envs/furni/lib/python3.7/site-packages/httpcore/_exceptions.py", line 10, in map_exceptions
+    yield
+  File "/home/hl_20/miniconda3/envs/furni/lib/python3.7/site-packages/httpcore/_backends/sync.py", line 62, in start_tls
+    raise exc
+  File "/home/hl_20/miniconda3/envs/furni/lib/python3.7/site-packages/httpcore/_backends/sync.py", line 58, in start_tls
+    self._sock, server_hostname=server_hostname
+  File "/home/hl_20/miniconda3/envs/furni/lib/python3.7/ssl.py", line 423, in wrap_socket
+    session=session
+  File "/home/hl_20/miniconda3/envs/furni/lib/python3.7/ssl.py", line 870, in _create
+    self.do_handshake()
+  File "/home/hl_20/miniconda3/envs/furni/lib/python3.7/ssl.py", line 1139, in do_handshake
+    self._sslobj.do_handshake()
+OSError: [Errno 0] Error
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/hl_20/miniconda3/envs/furni/lib/python3.7/site-packages/httpx/_transports/default.py", line 60, in map_httpcore_exceptions
+    yield
+  File "/home/hl_20/miniconda3/envs/furni/lib/python3.7/site-packages/httpx/_transports/default.py", line 218, in handle_request
+    resp = self._pool.handle_request(req)
+  File "/home/hl_20/miniconda3/envs/furni/lib/python3.7/site-packages/httpcore/_sync/connection_pool.py", line 262, in handle_request
+    raise exc
+  File "/home/hl_20/miniconda3/envs/furni/lib/python3.7/site-packages/httpcore/_sync/connection_pool.py", line 245, in handle_request
+    response = connection.handle_request(request)
+  File "/home/hl_20/miniconda3/envs/furni/lib/python3.7/site-packages/httpcore/_sync/http_proxy.py", line 299, in handle_request
+    stream = stream.start_tls(**kwargs)
+  File "/home/hl_20/miniconda3/envs/furni/lib/python3.7/site-packages/httpcore/_backends/sync.py", line 62, in start_tls
+    raise exc
+  File "/home/hl_20/miniconda3/envs/furni/lib/python3.7/contextlib.py", line 130, in __exit__
+    self.gen.throw(type, value, traceback)
+  File "/home/hl_20/miniconda3/envs/furni/lib/python3.7/site-packages/httpcore/_exceptions.py", line 14, in map_exceptions
+    raise to_exc(exc) from exc
+httpcore.ConnectError: [Errno 0] Error
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/hl_20/miniconda3/envs/furni/lib/python3.7/site-packages/volcenginesdkarkruntime/_base_client.py", line 557, in _request
+    stream=stream or self._should_stream_response_body(request=request),
+  File "/home/hl_20/miniconda3/envs/furni/lib/python3.7/site-packages/httpx/_client.py", line 905, in send
+    history=[],
+  File "/home/hl_20/miniconda3/envs/furni/lib/python3.7/site-packages/httpx/_client.py", line 932, in _send_handling_auth
+    history=history,
+  File "/home/hl_20/miniconda3/envs/furni/lib/python3.7/site-packages/httpx/_client.py", line 966, in _send_handling_redirects
+    response = self._send_single_request(request)
+  File "/home/hl_20/miniconda3/envs/furni/lib/python3.7/site-packages/httpx/_client.py", line 1002, in _send_single_request
+    response = transport.handle_request(request)
+  File "/home/hl_20/miniconda3/envs/furni/lib/python3.7/site-packages/httpx/_transports/default.py", line 218, in handle_request
+    resp = self._pool.handle_request(req)
+  File "/home/hl_20/miniconda3/envs/furni/lib/python3.7/contextlib.py", line 130, in __exit__
+    self.gen.throw(type, value, traceback)
+  File "/home/hl_20/miniconda3/envs/furni/lib/python3.7/site-packages/httpx/_transports/default.py", line 77, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.ConnectError: [Errno 0] Error
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/hl_20/miniconda3/envs/furni/lib/python3.7/site-packages/httpcore/_exceptions.py", line 10, in map_exceptions
+    yield
+  File "/home/hl_20/miniconda3/envs/furni/lib/python3.7/site-packages/httpcore/_backends/sync.py", line 62, in start_tls
+    raise exc
+  File "/home/hl_20/miniconda3/envs/furni/lib/python3.7/site-packages/httpcore/_backends/sync.py", line 58, in start_tls
+    self._sock, server_hostname=server_hostname
+  File "/home/hl_20/miniconda3/envs/furni/lib/python3.7/ssl.py", line 423, in wrap_socket
+    session=session
+  File "/home/hl_20/miniconda3/envs/furni/lib/python3.7/ssl.py", line 870, in _create
+    self.do_handshake()
+  File "/home/hl_20/miniconda3/envs/furni/lib/python3.7/ssl.py", line 1139, in do_handshake
+    self._sslobj.do_handshake()
+OSError: [Errno 0] Error
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/hl_20/miniconda3/envs/furni/lib/python3.7/site-packages/httpx/_transports/default.py", line 60, in map_httpcore_exceptions
+    yield
+  File "/home/hl_20/miniconda3/envs/furni/lib/python3.7/site-packages/httpx/_transports/default.py", line 218, in handle_request
+    resp = self._pool.handle_request(req)
+  File "/home/hl_20/miniconda3/envs/furni/lib/python3.7/site-packages/httpcore/_sync/connection_pool.py", line 262, in handle_request
+    raise exc
+  File "/home/hl_20/miniconda3/envs/furni/lib/python3.7/site-packages/httpcore/_sync/connection_pool.py", line 245, in handle_request
+    response = connection.handle_request(request)
+  File "/home/hl_20/miniconda3/envs/furni/lib/python3.7/site-packages/httpcore/_sync/http_proxy.py", line 299, in handle_request
+    stream = stream.start_tls(**kwargs)
+  File "/home/hl_20/miniconda3/envs/furni/lib/python3.7/site-packages/httpcore/_backends/sync.py", line 62, in start_tls
+    raise exc
+  File "/home/hl_20/miniconda3/envs/furni/lib/python3.7/contextlib.py", line 130, in __exit__
+    self.gen.throw(type, value, traceback)
+  File "/home/hl_20/miniconda3/envs/furni/lib/python3.7/site-packages/httpcore/_exceptions.py", line 14, in map_exceptions
+    raise to_exc(exc) from exc
+httpcore.ConnectError: [Errno 0] Error
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/hl_20/miniconda3/envs/furni/lib/python3.7/site-packages/volcenginesdkarkruntime/_base_client.py", line 557, in _request
+    stream=stream or self._should_stream_response_body(request=request),
+  File "/home/hl_20/miniconda3/envs/furni/lib/python3.7/site-packages/httpx/_client.py", line 905, in send
+    history=[],
+  File "/home/hl_20/miniconda3/envs/furni/lib/python3.7/site-packages/httpx/_client.py", line 932, in _send_handling_auth
+    history=history,
+  File "/home/hl_20/miniconda3/envs/furni/lib/python3.7/site-packages/httpx/_client.py", line 966, in _send_handling_redirects
+    response = self._send_single_request(request)
+  File "/home/hl_20/miniconda3/envs/furni/lib/python3.7/site-packages/httpx/_client.py", line 1002, in _send_single_request
+    response = transport.handle_request(request)
+  File "/home/hl_20/miniconda3/envs/furni/lib/python3.7/site-packages/httpx/_transports/default.py", line 218, in handle_request
+    resp = self._pool.handle_request(req)
+  File "/home/hl_20/miniconda3/envs/furni/lib/python3.7/contextlib.py", line 130, in __exit__
+    self.gen.throw(type, value, traceback)
+  File "/home/hl_20/miniconda3/envs/furni/lib/python3.7/site-packages/httpx/_transports/default.py", line 77, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.ConnectError: [Errno 0] Error
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/hl_20/miniconda3/envs/furni/lib/python3.7/runpy.py", line 193, in _run_module_as_main
+    "__main__", mod_spec)
+  File "/home/hl_20/miniconda3/envs/furni/lib/python3.7/runpy.py", line 85, in _run_code
+    exec(code, run_globals)
+  File "/home/hl_20/furni/furniture/furniture/script_agent.py", line 677, in <module>
+    main()
+  File "/home/hl_20/furni/furniture/furniture/script_agent.py", line 672, in main
+    max_steps=args.max_steps,
+  File "/home/hl_20/furni/furniture/furniture/script_agent.py", line 505, in run
+    {"type": "input_text", "text": prompt},
+  File "/home/hl_20/miniconda3/envs/furni/lib/python3.7/site-packages/volcenginesdkarkruntime/_utils/_utils.py", line 426, in wrapper
+    return func(*args, **kwargs)
+  File "/home/hl_20/miniconda3/envs/furni/lib/python3.7/site-packages/volcenginesdkarkruntime/resources/responses/responses.py", line 160, in create
+    stream_cls=Stream[ResponseStreamEvent],
+  File "/home/hl_20/miniconda3/envs/furni/lib/python3.7/site-packages/volcenginesdkarkruntime/_base_client.py", line 706, in post
+    ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls)
+  File "/home/hl_20/miniconda3/envs/furni/lib/python3.7/site-packages/volcenginesdkarkruntime/_base_client.py", line 819, in request
+    remaining_retries=remaining_retries,
+  File "/home/hl_20/miniconda3/envs/furni/lib/python3.7/site-packages/volcenginesdkarkruntime/_base_client.py", line 582, in _request
+    response_headers=None,
+  File "/home/hl_20/miniconda3/envs/furni/lib/python3.7/site-packages/volcenginesdkarkruntime/_base_client.py", line 658, in _retry_request
+    stream_cls=stream_cls,
+  File "/home/hl_20/miniconda3/envs/furni/lib/python3.7/site-packages/volcenginesdkarkruntime/_base_client.py", line 582, in _request
+    response_headers=None,
+  File "/home/hl_20/miniconda3/envs/furni/lib/python3.7/site-packages/volcenginesdkarkruntime/_base_client.py", line 658, in _retry_request
+    stream_cls=stream_cls,
+  File "/home/hl_20/miniconda3/envs/furni/lib/python3.7/site-packages/volcenginesdkarkruntime/_base_client.py", line 586, in _request
+    raise ArkAPIConnectionError(request=request, request_id=req_id) from err
+volcenginesdkarkruntime._exceptions.ArkAPIConnectionError: Connection error., request_id: 20260323183013nNNhHDcWcw3TBlG5HChp

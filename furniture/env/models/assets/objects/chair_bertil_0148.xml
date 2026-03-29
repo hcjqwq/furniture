@@ -1,10 +1,10 @@
 <mujoco model="chair_bertil_0148">
   <custom>
-    <numeric data="0.261174 0.055009 0.037727 0.011477 -0.011329 0.702426 -0.711574" name="0_part0_initpos" />
-    <numeric data="0.013485 0.085632 0.007892 0.707107 0.0 -0.707107 -0.0" name="1_part1_initpos" />
-    <numeric data="-0.094549 0.059042 0.007892 0.707107 0.0 -0.707107 0.0" name="2_part2_initpos" />
-    <numeric data="-0.314275 -0.124592 0.011968 0.005613 -0.005613 0.707096 -0.707073" name="3_part3_initpos" />
-    <numeric data="-0.321306 0.372008 0.002946 0.0 0.000565 -1.0 -0.0" name="4_part4_initpos" />
+    <numeric data="0.437308 0.037804 0.037727 0.011477 -0.011329 0.702426 -0.711574" name="0_part0_initpos" />
+    <numeric data="0.065775 0.083738 0.007892 0.707107 0.0 -0.707107 -0.0" name="1_part1_initpos" />
+    <numeric data="-0.096276 0.043853 0.007892 0.707107 0.0 -0.707107 0.0" name="2_part2_initpos" />
+    <numeric data="-0.425865 -0.231598 0.011968 0.005613 -0.005613 0.707096 -0.707073" name="3_part3_initpos" />
+    <numeric data="-0.436412 0.513302 0.002946 0.0 0.000565 -1.0 -0.0" name="4_part4_initpos" />
   </custom>
   <asset>
     <mesh file="chair_bertil_0148/backlleg.stl" name="backlleg" scale="0.0156 0.0156 0.0156" />

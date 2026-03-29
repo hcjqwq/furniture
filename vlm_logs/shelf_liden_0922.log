@@ -1,0 +1,21 @@
+pybullet build time: Feb 21 2026 17:00:44
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+Traceback (most recent call last):
+  File "/home/hl_20/miniconda3/envs/furni/lib/python3.7/runpy.py", line 193, in _run_module_as_main
+    "__main__", mod_spec)
+  File "/home/hl_20/miniconda3/envs/furni/lib/python3.7/runpy.py", line 85, in _run_code
+    exec(code, run_globals)
+  File "/home/hl_20/furni/furniture/furniture/script_agent.py", line 677, in <module>
+    main()
+  File "/home/hl_20/furni/furniture/furniture/script_agent.py", line 672, in main
+    max_steps=args.max_steps,
+  File "/home/hl_20/furni/furniture/furniture/script_agent.py", line 358, in run
+    _merge_two_views(parts_front, parts_side, parts_merged)
+  File "/home/hl_20/furni/furniture/furniture/script_agent.py", line 61, in _merge_two_views
+    img1 = Image.open(front_path).convert("RGB")
+  File "/home/hl_20/miniconda3/envs/furni/lib/python3.7/site-packages/PIL/Image.py", line 3236, in open
+    fp = builtins.open(filename, "rb")
+FileNotFoundError: [Errno 2] No such file or directory: 'render_image/shelf_liden_0922/parts_front.png'

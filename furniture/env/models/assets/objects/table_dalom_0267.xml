@@ -1,10 +1,10 @@
 <mujoco model="table_dalom_0267">
   <custom>
-    <numeric data="0.067685 0.281449 0.015757 0.885371 0.178383 -0.084784 -0.420843" name="0_part0_initpos" />
-    <numeric data="-0.223745 -0.047504 0.012864 -0.0 0.024871 -0.999691 0.0" name="4_part4_initpos" />
-    <numeric data="0.244489 -0.069565 0.018808 0.693328 0.305012 0.637469 0.141058" name="3_part3_initpos" />
-    <numeric data="0.191644 0.098612 0.007244 0.693303 -0.670096 0.222214 0.14465" name="2_part2_initpos" />
-    <numeric data="0.246838 0.250176 0.016717 -0.201074 0.186243 0.060282 -0.959817" name="1_part1_initpos" />
+    <numeric data="0.048836 0.370857 0.015757 0.885371 0.178383 -0.084784 -0.420843" name="0_part0_initpos" />
+    <numeric data="-0.388309 -0.122573 0.012864 -0.0 0.024871 -0.999691 0.0" name="4_part4_initpos" />
+    <numeric data="0.314042 -0.155664 0.018808 0.693328 0.305012 0.637469 0.141058" name="3_part3_initpos" />
+    <numeric data="0.234775 0.096601 0.007244 0.693303 -0.670096 0.222214 0.14465" name="2_part2_initpos" />
+    <numeric data="0.317566 0.323947 0.016717 -0.201074 0.186243 0.060282 -0.959817" name="1_part1_initpos" />
   </custom>
   <asset>
     <mesh file="table_dalom_0267/0.stl" name="part0" scale="0.00088 0.00088 0.00088" />

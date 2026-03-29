@@ -59,7 +59,10 @@ class FurnitureEnv(metaclass=EnvMeta):
         Initializes class with the configuration.
         """
         self._config = config
-
+        self.n_del = 0
+        self.hidden_parts = None
+        self.part_rgba_map = None
+        self._color = []
         # default env config
         self._max_episode_steps = config.max_episode_steps
 
@@ -162,7 +165,7 @@ class FurnitureEnv(metaclass=EnvMeta):
 
         self._preassembled = config.preassembled
         self._num_connects = config.num_connects
-
+        #import pdb;pdb.set_trace()
         if self._agent_type != "Cursor" and self._control_type in [
             "ik",
             "ik_quaternion",
@@ -976,16 +979,20 @@ class FurnitureEnv(metaclass=EnvMeta):
         body_names = self.sim.model.body_names
 
         for site1_id, site1_name in sites1:
-            site1_pairs = site1_name.split(",")[0].split("-")
+            site1_split = site1_name.split(",", 1)
+            site1_pairs = site1_split[0].split("-")
+            site1_tail = site1_split[1] if len(site1_split) > 1 else ""
             for site2_id, site2_name in sites2:
-                site2_pairs = site2_name.split(",")[0].split("-")
+                site2_split = site2_name.split(",", 1)
+                site2_pairs = site2_split[0].split("-")
+                site2_tail = site2_split[1] if len(site2_split) > 1 else ""
                 # first check if already connected
                 if (
                     site1_id in self._connected_sites
                     or site2_id in self._connected_sites
                 ):
                     continue
-                if site1_pairs == site2_pairs[::-1]:
+                if site1_pairs == site2_pairs[::-1] and site1_tail == site2_tail:
                     if self._is_aligned(site1_name, site2_name):
                         logger.debug(
                             f"connect {site1_name} and {site2_name}, {self._connect_step}/{self._num_connect_steps}"
@@ -1409,6 +1416,7 @@ class FurnitureEnv(metaclass=EnvMeta):
         Randomly resets furniture by disabling robot collision, spreading
         parts around, and then reenabling collision.
         """
+        #import pdb; pdb.set_trace()
         if self._config.furniture_name == "Random":
             furniture_id = self._rng.randint(len(furniture_xmls))
         if (
@@ -1424,7 +1432,7 @@ class FurnitureEnv(metaclass=EnvMeta):
             )
             if self.vid_rec:
                 self.vid_rec.set_outfile(self.file_prefix)
-
+        else: self._reset_internal() ####
         if self._config.furn_size_rand != 0:
             rand = self._init_random(1, "resize")[0]
             resize_factor = 1 + rand
@@ -1795,7 +1803,6 @@ class FurnitureEnv(metaclass=EnvMeta):
         self._stop_objects(gravity=0)
         self.sim.data.qpos[:] = given_state["qpos"]
         self.sim.data.qvel[:] = given_state["qvel"]
-        self.sim.data.ctrl[:] = 0
 
         if "cursor0" in given_state:
             self._set_pos("cursor0", given_state["cursor0"])
@@ -1814,6 +1821,7 @@ class FurnitureEnv(metaclass=EnvMeta):
         Resets simulation internal configurations.
         """
         # instantiate simulation from MJCF model
+        #import pdb; pdb.set_trace()
         self._load_model_robot()
         self._load_model_arena()
         self._load_model_object()
@@ -1823,7 +1831,7 @@ class FurnitureEnv(metaclass=EnvMeta):
         self._load_recipe()
 
         # write xml for unity viewer
-        if self._unity:
+        if self._unity: #在这里记录了temp_xml，之后会传给unity!!!
             self._unity.change_model(
                 xml=self.mujoco_model.get_xml(),
                 camera_id=self._camera_ids[0],
@@ -1843,11 +1851,11 @@ class FurnitureEnv(metaclass=EnvMeta):
             self._destroy_viewer()
             if self._camera_ids[0] == 0:
                 # front view
-                self._set_camera_position(self._camera_ids[0], [0.0, -0.7, 0.5])
+                self._set_camera_position(self._camera_ids[0], [0.0, -1.2, 0.6])
                 self._set_camera_rotation(self._camera_ids[0], [0.0, 0.0, 0.0])
             elif self._camera_ids[0] == 1:
                 # side view
-                self._set_camera_position(self._camera_ids[0], [-2.5, 0.0, 0.5])
+                self._set_camera_position(self._camera_ids[0], [-2.0, 0.0, 0.6])
                 self._set_camera_rotation(self._camera_ids[0], [0.0, 0.0, 0.0])
 
         # additional housekeeping
@@ -1954,6 +1962,17 @@ class FurnitureEnv(metaclass=EnvMeta):
             self.mujoco_robot.set_xpos([0, 0, self._move_speed / 2])
 
         # hide an agent
+        #import pdb; pdb.set_trace()
+        if not self._config.render_agent:
+            # 1. 隐藏所有 geom
+            for x in self.mujoco_robot.worldbody.findall(".//geom"):
+                x.set("rgba", "0 0 0 0")
+                x.set("group", "4") # MuJoCo 中 group 4 以上通常不被渲染
+            
+            # 2. 隐藏所有 site (如果有的话)
+            for x in self.mujoco_robot.worldbody.findall(".//site"):
+                x.set("rgba", "0 0 0 0")
+
         if not self._config.render_agent:
             for x in self.mujoco_robot.worldbody.findall(".//geom"):
                 x.set("rgba", "0 0 0 0")
@@ -1977,6 +1996,7 @@ class FurnitureEnv(metaclass=EnvMeta):
         )
 
     def _load_model_object(self):
+        #import pdb; pdb.set_trace()
         """
         Loads the object XMLs
         """
@@ -1990,8 +2010,57 @@ class FurnitureEnv(metaclass=EnvMeta):
             rand = self._init_random(1, "resize")[0]
             resize_factor = 1 + rand
         self._objects = MujocoXMLObject(path, debug=self._debug, resize=resize_factor)
-        self._objects.hide_visualization()
+        for i, site in enumerate(self._objects.root.findall(".//site")):
+            site.set("size", "0.015")
+            site.set("rgba", "1 0 0 1")
+            #site.set("name", str(i+1))
+
         part_names = self._objects.get_children_names()
+        part_names = self._objects.sort_parts(part_names)
+
+        worldbody = self._objects.root.find("worldbody")
+        if worldbody is not None:
+            if self.part_rgba_map:
+                for body in worldbody.findall("body"):
+                    bname = body.attrib.get("name")
+                    if not bname:
+                        continue
+                    rgb = self.part_rgba_map.get(bname)
+                    if not rgb:
+                        continue
+                    r, g, b = rgb
+                    for geom in body.findall("geom"):
+                        gname = geom.attrib.get("name", "")
+                        if "noviz" in gname or "collision" in gname:
+                            continue
+                        geom.set("rgba", f"{float(r):.2f} {float(g):.2f} {float(b):.2f} 1")
+
+            elif len(self._color) > 0:
+                part_name_to_rgb = {}
+                for i, part_name in enumerate(part_names):
+                    if i >= len(self._color):
+                        break
+                    part_name_to_rgb[part_name] = self._color[i]
+
+                for body in worldbody.findall("body"):
+                    bname = body.attrib.get("name")
+                    if not bname:
+                        continue
+                    rgb = part_name_to_rgb.get(bname)
+                    if rgb is None:
+                        continue
+                    r, g, b = rgb
+                    for geom in body.findall("geom"):
+                        gname = geom.attrib.get("name", "")
+                        if "noviz" in gname or "collision" in gname:
+                            continue
+                        geom.set("rgba", f"{float(r):.2f} {float(g):.2f} {float(b):.2f} 1")
+        del_parts = []
+        if self.hidden_parts:
+            del_parts = list(self.hidden_parts)
+        elif self.n_del > 0:
+            del_parts = part_names[-self.n_del:]
+        self._objects.hide_visualization(del_parts)
 
         # furniture pieces
         lst = []

@@ -1,11 +1,11 @@
 <mujoco model="desk_fredrik_0430">
   <custom>
-    <numeric data="-0.232087 0.177704 0.003418 0.706993 -0.0127 0.706993 0.0127" name="0_part0_initpos" />
-    <numeric data="0.010241 -0.093193 0.012873 0.0 -0.999909 0.0135 -0.0" name="5_part5_initpos" />
-    <numeric data="0.492174 0.029834 0.01267 -0.497291 0.497291 -0.502694 0.502694" name="4_part4_initpos" />
-    <numeric data="0.204071 0.179597 0.004666 0.013442 -0.706979 -0.013442 -0.706979" name="3_part3_initpos" />
-    <numeric data="0.200774 0.283085 0.007644 0.710702 -0.0 0.0 -0.703493" name="2_part2_initpos" />
-    <numeric data="-0.167313 0.290658 0.007644 0.735632 -0.0 -0.0 -0.677381" name="1_part1_initpos" />
+    <numeric data="-0.390452 0.194249 0.003418 0.706993 -0.0127 0.706993 0.0127" name="0_part0_initpos" />
+    <numeric data="-0.026960 -0.212097 0.012873 0.0 -0.999909 0.0135 -0.0" name="5_part5_initpos" />
+    <numeric data="0.695939 -0.027556 0.01267 -0.497291 0.497291 -0.502694 0.502694" name="4_part4_initpos" />
+    <numeric data="0.263785 0.197088 0.004666 0.013442 -0.706979 -0.013442 -0.706979" name="3_part3_initpos" />
+    <numeric data="0.258839 0.352320 0.007644 0.710702 -0.0 0.0 -0.703493" name="2_part2_initpos" />
+    <numeric data="-0.293291 0.363680 0.007644 0.735632 -0.0 -0.0 -0.677381" name="1_part1_initpos" />
   </custom>
   <asset>
     <mesh file="desk_fredrik_0430/0.stl" name="part0" scale="0.0005 0.0005 0.0005" />

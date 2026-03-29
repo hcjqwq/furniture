@@ -1,0 +1,37 @@
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+[37m[2026-03-23 18:47:47,597] This is the launch string /home/hl_20/furni/furniture/binary/Furniture.x86_64[0m
+[37m[2026-03-23 18:47:47,601] Unity remote connecting to 1050[0m
+[37m[2026-03-23 18:47:47,602] now connecting to 1050[0m
+[37m[2026-03-23 18:47:47,602] [Errno 111] Connection refused[0m
+[37m[2026-03-23 18:47:48,603] now connecting to 1050[0m
+[37m[2026-03-23 18:47:48,603] [Errno 111] Connection refused[0m
+[37m[2026-03-23 18:47:49,605] now connecting to 1050[0m
+[37m[2026-03-23 18:47:49,605] [Errno 111] Connection refused[0m
+[37m[2026-03-23 18:47:51,111] Unity remote connected to 1050[0m
+[VLM] step 1/20
+[VLM] removed=[] remaining=[1, 2, 3, 4, 5]
+[VLM] remove_part_id=3 connected_part_ids=[1, 5]
+[VLM] step_done=1 removed_now=3 removed_total=1
+[VLM] step 2/20
+[VLM] removed=[3] remaining=[1, 2, 4, 5]
+[VLM] remove_part_id=2 connected_part_ids=[1, 5]
+[VLM] step_done=2 removed_now=2 removed_total=2
+[VLM] step 3/20
+[VLM] removed=[2, 3] remaining=[1, 4, 5]
+[VLM] remove_part_id=4 connected_part_ids=[1, 5]
+[VLM] step_done=3 removed_now=4 removed_total=3
+[VLM] step 4/20
+[VLM] removed=[2, 3, 4] remaining=[1, 5]
+[VLM] remove_part_id=1 connected_part_ids=[5]
+[VLM] step_done=4 removed_now=1 removed_total=4
+[VLM] step 5/20
+[VLM] removed=[1, 2, 3, 4] remaining=[5]
+[VLM] remove_part_id=5 connected_part_ids=[]
+[VLM] step_done=5 removed_now=5 removed_total=5
+[VLM] step 6/20
+[VLM] all parts removed, stopping
+{"removed_part_ids": [3, 2, 4, 1, 5], "steps_dir": "render_image/chair_ivar_0668/vlm/20260323_184747_medium/steps", "parts_2view": "render_image/chair_ivar_0668/vlm/20260323_184747_medium/parts_2view.png", "assembled_2view_initial": "render_image/chair_ivar_0668/vlm/20260323_184747_medium/assembled_2view.png"}
+pybullet build time: Feb 21 2026 17:00:44

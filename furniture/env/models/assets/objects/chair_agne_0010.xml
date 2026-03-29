@@ -1,9 +1,9 @@
 <mujoco model="chair_agne_0010">
   <custom>
-    <numeric data="-0.099602 0.251247 0.012913 0.0 0.388665 -0.921379 0.0" name="0_part0_initpos" />
-    <numeric data="-0.182255 -0.169941 0.005828 0.707117 0.031127 -0.705599 0.033851" name="3_part3_initpos" />
-    <numeric data="0.29258 -0.130265 0.005485 0.707927 0.706285 4e-06 4e-06" name="2_part2_initpos" />
-    <numeric data="0.295922 0.244459 0.005954 1.0 0.00041 -0.000391 -1.3e-05" name="1_part1_initpos" />
+    <numeric data="-0.187734 0.352433 0.012913 0.0 0.388665 -0.921379 0.0" name="0_part0_initpos" />
+    <numeric data="-0.311713 -0.279349 0.005828 0.707117 0.031127 -0.705599 0.033851" name="3_part3_initpos" />
+    <numeric data="0.400539 -0.219835 0.005485 0.707927 0.706285 4e-06 4e-06" name="2_part2_initpos" />
+    <numeric data="0.405552 0.342251 0.005954 1.0 0.00041 -0.000391 -1.3e-05" name="1_part1_initpos" />
   </custom>
   <asset>
     <mesh file="chair_agne_0010/0.stl" name="part0" scale="0.001 0.001 0.001" />

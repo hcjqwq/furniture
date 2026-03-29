@@ -1,9 +1,9 @@
 <mujoco model="desk_mikael_1064">
   <custom>
-    <numeric data="0.681998 -0.053785 0.00997 0.0 -0.707107 0.0 0.707107" name="1_part1_initpos" />
-    <numeric data="-0.524391 -0.031642 0.010073 -0.000762 -0.707106 0.000762 -0.707106" name="0_part0_initpos" />
-    <numeric data="0.079033 -0.044954 0.01197 0.0 -0.999892 0.014681 -0.0" name="3_part3_initpos" />
-    <numeric data="0.069886 0.284708 0.00597 0.707105 -0.707105 0.001478 -0.001478" name="2_part2_initpos" />
+    <numeric data="0.984681 -0.099968 0.00997 0.0 -0.707107 0.0 0.707107" name="1_part1_initpos" />
+    <numeric data="-0.824902 -0.066754 0.010073 -0.000762 -0.707106 0.000762 -0.707106" name="0_part0_initpos" />
+    <numeric data="0.080234 -0.086722 0.01197 0.0 -0.999892 0.014681 -0.0" name="3_part3_initpos" />
+    <numeric data="0.066513 0.407771 0.00597 0.707105 -0.707105 0.001478 -0.001478" name="2_part2_initpos" />
   </custom>
   <asset>
     <mesh file="desk_mikael_1064/drawer.stl" name="drawer" scale="0.0005 0.0005 0.0005" />

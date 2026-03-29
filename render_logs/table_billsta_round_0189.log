@@ -1,0 +1,22 @@
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+[37m[2026-03-23 04:35:46,848] This is the launch string /home/hl_20/furni/furniture/binary/Furniture.x86_64[0m
+[37m[2026-03-23 04:35:46,853] Unity remote connecting to 1050[0m
+[37m[2026-03-23 04:35:46,853] now connecting to 1050[0m
+[37m[2026-03-23 04:35:46,853] [Errno 111] Connection refused[0m
+[37m[2026-03-23 04:35:47,855] now connecting to 1050[0m
+[37m[2026-03-23 04:35:47,855] [Errno 111] Connection refused[0m
+[37m[2026-03-23 04:35:48,856] now connecting to 1050[0m
+[37m[2026-03-23 04:35:48,856] [Errno 111] Connection refused[0m
+[37m[2026-03-23 04:36:01,771] Unity remote connected to 1050[0m
+
+[启动 Unity] 正在加载家具: table_billsta_round_0189 (manual=False)
+  状态切换: parts
+    渲染: parts front 视角
+    渲染: parts side 视角
+  状态切换: assembled
+    渲染: assembled front 视角
+    渲染: assembled side 视角
+pybullet build time: Feb 21 2026 17:00:44

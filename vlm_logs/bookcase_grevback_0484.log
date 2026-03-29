@@ -1,0 +1,73 @@
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+[37m[2026-03-23 17:12:04,946] This is the launch string /home/hl_20/furni/furniture/binary/Furniture.x86_64[0m
+[37m[2026-03-23 17:12:04,951] Unity remote connecting to 1050[0m
+[37m[2026-03-23 17:12:04,951] now connecting to 1050[0m
+[37m[2026-03-23 17:12:04,951] [Errno 111] Connection refused[0m
+[37m[2026-03-23 17:12:05,953] now connecting to 1050[0m
+[37m[2026-03-23 17:12:05,953] [Errno 111] Connection refused[0m
+[37m[2026-03-23 17:12:06,954] now connecting to 1050[0m
+[37m[2026-03-23 17:12:06,954] [Errno 111] Connection refused[0m
+[37m[2026-03-23 17:12:19,441] Unity remote connected to 1050[0m
+[VLM] step 1/20
+[VLM] removed=[] remaining=[1, 2, 3, 4, 5, 6, 8, 9, 10, 11, 12, 13, 14, 15]
+[VLM] remove_part_id=10 connected_part_ids=[2, 3]
+[VLM] step_done=1 removed_now=10 removed_total=1
+[VLM] step 2/20
+[VLM] removed=[10] remaining=[1, 2, 3, 4, 5, 6, 8, 9, 11, 12, 13, 14, 15]
+[VLM] remove_part_id=4 connected_part_ids=[2, 3]
+[VLM] step_done=2 removed_now=4 removed_total=2
+[VLM] step 3/20
+[VLM] removed=[4, 10] remaining=[1, 2, 3, 5, 6, 8, 9, 11, 12, 13, 14, 15]
+[VLM] remove_part_id=15 connected_part_ids=[9]
+[VLM] step_done=3 removed_now=15 removed_total=3
+[VLM] step 4/20
+[VLM] removed=[4, 10, 15] remaining=[1, 2, 3, 5, 6, 8, 9, 11, 12, 13, 14]
+[VLM] remove_part_id=9 connected_part_ids=[2, 3, 12]
+[VLM] step_done=4 removed_now=9 removed_total=4
+[VLM] step 5/20
+[VLM] removed=[4, 9, 10, 15] remaining=[1, 2, 3, 5, 6, 8, 11, 12, 13, 14]
+[VLM] remove_part_id=12 connected_part_ids=[8]
+[VLM] step_done=5 removed_now=12 removed_total=5
+[VLM] step 6/20
+[VLM] removed=[4, 9, 10, 12, 15] remaining=[1, 2, 3, 5, 6, 8, 11, 13, 14]
+[VLM] remove_part_id=14 connected_part_ids=[2, 6]
+[VLM] step_done=6 removed_now=14 removed_total=6
+[VLM] step 7/20
+[VLM] removed=[4, 9, 10, 12, 14, 15] remaining=[1, 2, 3, 5, 6, 8, 11, 13]
+[VLM] remove_part_id=6 connected_part_ids=[2, 3]
+[VLM] step_done=7 removed_now=6 removed_total=7
+[VLM] step 8/20
+[VLM] removed=[4, 6, 9, 10, 12, 14, 15] remaining=[1, 2, 3, 5, 8, 11, 13]
+[VLM] remove_part_id=5 connected_part_ids=[2, 3]
+[VLM] step_done=8 removed_now=5 removed_total=8
+[VLM] step 9/20
+[VLM] removed=[4, 5, 6, 9, 10, 12, 14, 15] remaining=[1, 2, 3, 8, 11, 13]
+[VLM] remove_part_id=3 connected_part_ids=[1]
+[VLM] step_done=9 removed_now=3 removed_total=9
+[VLM] step 10/20
+[VLM] removed=[3, 4, 5, 6, 9, 10, 12, 14, 15] remaining=[1, 2, 8, 11, 13]
+[VLM] remove_part_id=2 connected_part_ids=[1]
+[VLM] step_done=10 removed_now=2 removed_total=10
+[VLM] step 11/20
+[VLM] removed=[2, 3, 4, 5, 6, 9, 10, 12, 14, 15] remaining=[1, 8, 11, 13]
+[VLM] remove_part_id=13 connected_part_ids=[1, 11]
+[VLM] step_done=11 removed_now=13 removed_total=11
+[VLM] step 12/20
+[VLM] removed=[2, 3, 4, 5, 6, 9, 10, 12, 13, 14, 15] remaining=[1, 8, 11]
+[VLM] remove_part_id=1 connected_part_ids=[8, 11]
+[VLM] step_done=12 removed_now=1 removed_total=12
+[VLM] step 13/20
+[VLM] removed=[1, 2, 3, 4, 5, 6, 9, 10, 12, 13, 14, 15] remaining=[8, 11]
+[VLM] remove_part_id=11 connected_part_ids=[8]
+[VLM] step_done=13 removed_now=11 removed_total=13
+[VLM] step 14/20
+[VLM] removed=[1, 2, 3, 4, 5, 6, 9, 10, 11, 12, 13, 14, 15] remaining=[8]
+[VLM] remove_part_id=8 connected_part_ids=[]
+[VLM] step_done=14 removed_now=8 removed_total=14
+[VLM] step 15/20
+[VLM] all parts removed, stopping
+{"removed_part_ids": [10, 4, 15, 9, 12, 14, 6, 5, 3, 2, 13, 1, 11, 8], "steps_dir": "render_image/bookcase_grevback_0484/vlm/20260323_171204_medium/steps", "parts_2view": "render_image/bookcase_grevback_0484/vlm/20260323_171204_medium/parts_2view.png", "assembled_2view_initial": "render_image/bookcase_grevback_0484/vlm/20260323_171204_medium/assembled_2view.png"}
+pybullet build time: Feb 21 2026 17:00:44

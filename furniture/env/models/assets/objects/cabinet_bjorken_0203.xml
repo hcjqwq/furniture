@@ -1,13 +1,13 @@
 <mujoco model="cabinet_bjorken_0203">
   <custom>
-    <numeric data="-0.525676 0.300574 0.004203 0.49885 0.49885 0.501147 0.501147" name="0_part0_initpos" />
-    <numeric data="0.045769 0.094294 0.002087 0.5 -0.5 -0.5 -0.5" name="8_part8_initpos" />
-    <numeric data="0.267573 0.101832 0.004203 0.707107 0.707107 0.0 -0.0" name="7_part7_initpos" />
-    <numeric data="0.445945 0.119366 0.00363 0.0 0.0 0.707107 -0.707107" name="5_part5_initpos" />
-    <numeric data="-0.177244 0.307642 0.004203 1.0 0.0 -0.0 0.000819" name="4_part4_initpos" />
-    <numeric data="-0.176882 -0.220552 0.004203 1.0 0.0 0.0 -0.0" name="3_part3_initpos" />
-    <numeric data="-0.169219 0.030229 0.004203 0.999999 -0.0 -0.0 -0.001234" name="2_part2_initpos" />
-    <numeric data="-0.417963 -0.033232 0.004307 0.707107 0.707107 0.000188 0.000188" name="1_part1_initpos" />
+    <numeric data="-0.744283 0.407101 0.004203 0.49885 0.49885 0.501147 0.501147" name="0_part0_initpos" />
+    <numeric data="0.112885 0.097681 0.002087 0.5 -0.5 -0.5 -0.5" name="8_part8_initpos" />
+    <numeric data="0.445591 0.108988 0.004203 0.707107 0.707107 0.0 -0.0" name="7_part7_initpos" />
+    <numeric data="0.713149 0.135289 0.00363 0.0 0.0 0.707107 -0.707107" name="5_part5_initpos" />
+    <numeric data="-0.221635 0.417703 0.004203 1.0 0.0 -0.0 0.000819" name="4_part4_initpos" />
+    <numeric data="-0.221092 -0.374588 0.004203 1.0 0.0 0.0 -0.0" name="3_part3_initpos" />
+    <numeric data="-0.209597 0.001584 0.004203 0.999999 -0.0 -0.0 -0.001234" name="2_part2_initpos" />
+    <numeric data="-0.582713 -0.093608 0.004307 0.707107 0.707107 0.000188 0.000188" name="1_part1_initpos" />
   </custom>
   <asset>
     <mesh file="cabinet_bjorken_0203/0.stl" name="part0" scale="0.00033333 0.00033333 0.00033333" />

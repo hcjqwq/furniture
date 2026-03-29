@@ -1,10 +1,10 @@
 <mujoco model="cabinet_lillagen_0933">
   <custom>
-    <numeric data="0.439537 0.339589 0.006423 0.707107 -0.0 -0.707107 0.0" name="0_part0_initpos" />
-    <numeric data="0.054072 -0.034652 0.00251 0.50006 -0.50006 0.49994 -0.49994" name="4_part4_initpos" />
-    <numeric data="-0.438442 -0.04081 0.01013 0.707107 0.0 0.0 0.707106" name="3_part3_initpos" />
-    <numeric data="0.53541 -0.05037 0.01013 0.707107 0.0 0.0 -0.707106" name="2_part2_initpos" />
-    <numeric data="-0.276949 0.336844 0.005927 0.707107 -0.0 0.707107 -0.0" name="1_part1_initpos" />
+    <numeric data="0.627943 0.454323 0.006423 0.707107 -0.0 -0.707107 0.0" name="0_part0_initpos" />
+    <numeric data="0.049745 -0.107038 0.00251 0.50006 -0.50006 0.49994 -0.49994" name="4_part4_initpos" />
+    <numeric data="-0.689026 -0.116275 0.01013 0.707107 0.0 0.0 0.707106" name="3_part3_initpos" />
+    <numeric data="0.771752 -0.130615 0.01013 0.707107 0.0 0.0 -0.707106" name="2_part2_initpos" />
+    <numeric data="-0.446786 0.450206 0.005927 0.707107 -0.0 0.707107 -0.0" name="1_part1_initpos" />
   </custom>
   <asset>
     <mesh file="cabinet_lillagen_0933/0.stl" name="part0" scale="0.001 0.001 0.001" />

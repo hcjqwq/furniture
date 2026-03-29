@@ -1,7 +1,7 @@
 <mujoco model="toy_table">
   <custom>
-    <numeric data="-0.124142 0.0654 0.038787 0.0 0.999979 0.006494 0.0" name="4_part4_initpos" />
-    <numeric data="0.400405 0.165759 0.023791 -0.671953 0.641026 -0.298472 -0.220183" name="2_part2_initpos" />
+    <numeric data="-0.255279 0.040310 0.038787 0.0 0.999979 0.006494 0.0" name="4_part4_initpos" />
+    <numeric data="0.531542 0.190849 0.023791 -0.671953 0.641026 -0.298472 -0.220183" name="2_part2_initpos" />
   </custom>
   <asset>
     <mesh file="toy_table/4.stl" name="part4" scale="0.042 0.042 0.042" />

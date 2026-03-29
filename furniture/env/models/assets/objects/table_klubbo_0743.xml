@@ -1,10 +1,10 @@
 <mujoco model="table_klubbo_0743">
   <custom>
-    <numeric data="-0.330408 0.130433 0.026985 0.707048 0.009076 -0.70705 0.009074" name="1_part1_initpos" />
-    <numeric data="0.516525 -0.068009 0.026985 0.508322 -0.508323 -0.491538 0.491535" name="2_part2_initpos" />
-    <numeric data="0.094253 0.330903 0.026985 0.480384 0.518874 0.480387 -0.518873" name="3_part3_initpos" />
-    <numeric data="-0.404182 -0.114156 0.026985 0.466922 0.466922 0.531023 0.53102" name="4_part4_initpos" />
-    <numeric data="0.067728 -0.152203 0.02397 0.0 0.694917 0.71909 -0.0" name="5_part5_initpos" />
+    <numeric data="-0.490004 0.182953 0.026985 0.707048 0.009076 -0.70705 0.009074" name="1_part1_initpos" />
+    <numeric data="0.780396 -0.114710 0.026985 0.508322 -0.508323 -0.491538 0.491535" name="2_part2_initpos" />
+    <numeric data="0.146988 0.483658 0.026985 0.480384 0.518874 0.480387 -0.518873" name="3_part3_initpos" />
+    <numeric data="-0.600665 -0.183931 0.026985 0.466922 0.466922 0.531023 0.53102" name="4_part4_initpos" />
+    <numeric data="0.107200 -0.241001 0.02397 0.0 0.694917 0.71909 -0.0" name="5_part5_initpos" />
   </custom>
   <asset>
     <mesh file="table_klubbo_0743/leg1.stl" name="part1" scale="0.0002 0.0002 0.0002" />

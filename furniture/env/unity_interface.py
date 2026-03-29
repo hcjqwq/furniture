@@ -85,6 +85,7 @@ class UnityInterface(object):
             screen_width: width of screen for rendering.
             screen_height: height of screen for rendering.
         """
+        #import pdb; pdb.set_trace()
         if xml is not None:
             with open(self._unity_xml_path, "w") as f:
                 f.write(xml)

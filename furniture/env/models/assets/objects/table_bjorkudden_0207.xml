@@ -1,10 +1,10 @@
 <mujoco model="table_bjorkudden_0207">
   <custom>
-    <numeric data="0.166806 0.063341 0.015845 0.707107 0.0 0.707107 0.0" name="0_part0_initpos" />
-    <numeric data="-0.23001 0.109956 0.018558 0.0 -0.707065 0.707148 0.0" name="4_part4_initpos" />
-    <numeric data="0.166764 -0.07 0.015845 0.5 -0.5 0.5 -0.5" name="3_part3_initpos" />
-    <numeric data="0.175697 0.33 0.015845 0.5 -0.5 0.5 -0.5" name="2_part2_initpos" />
-    <numeric data="0.176754 0.2 0.015845 0.707107 0.0 0.707107 0.0" name="1_part1_initpos" />
+    <numeric data="0.204608 0.031682 0.015845 0.707107 0.0 0.707107 0.0" name="0_part0_initpos" />
+    <numeric data="-0.390616 0.101604 0.018558 0.0 -0.707065 0.707148 0.0" name="4_part4_initpos" />
+    <numeric data="0.204545 -0.168330 0.015845 0.5 -0.5 0.5 -0.5" name="3_part3_initpos" />
+    <numeric data="0.217944 0.431670 0.015845 0.5 -0.5 0.5 -0.5" name="2_part2_initpos" />
+    <numeric data="0.219530 0.236670 0.015845 0.707107 0.0 0.707107 0.0" name="1_part1_initpos" />
   </custom>
   <asset>
     <mesh file="table_bjorkudden_0207/1.stl" name="part1" scale="0.0005 0.0005 0.0005" />

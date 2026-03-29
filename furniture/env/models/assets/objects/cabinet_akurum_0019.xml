@@ -1,10 +1,10 @@
 <mujoco model="cabinet_akurum_0019">
   <custom>
-    <numeric data="0.004059 0.31079 0.004853 -0.001617 -0.0 -3e-06 -0.999999" name="0_part0_initpos" />
-    <numeric data="0.02032 -0.15402 0.001323 0.510748 -0.510748 -0.489016 0.489016" name="4_part4_initpos" />
-    <numeric data="-0.31779 0.083549 0.00497 0.707106 -0.000865 -0.707106 -0.000865" name="3_part3_initpos" />
-    <numeric data="0.323864 0.101651 0.00497 0.707107 0.0 -0.707107 0.0" name="2_part2_initpos" />
-    <numeric data="0.000714 0.097012 0.004987 1.0 -0.000629 0.0 -0.0" name="1_part1_initpos" />
+    <numeric data="0.002972 0.422287 0.004853 -0.001617 -0.0 -3e-06 -0.999999" name="0_part0_initpos" />
+    <numeric data="0.027363 -0.274928 0.001323 0.510748 -0.510748 -0.489016 0.489016" name="4_part4_initpos" />
+    <numeric data="-0.479802 0.081425 0.00497 0.707106 -0.000865 -0.707106 -0.000865" name="3_part3_initpos" />
+    <numeric data="0.482679 0.108578 0.00497 0.707107 0.0 -0.707107 0.0" name="2_part2_initpos" />
+    <numeric data="-0.002046 0.101620 0.004987 1.0 -0.000629 0.0 -0.0" name="1_part1_initpos" />
   </custom>
   <asset>
     <mesh file="cabinet_akurum_0019/0.stl" name="part0" scale="0.01 0.01 0.01" />
