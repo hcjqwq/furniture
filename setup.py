@@ -23,10 +23,16 @@ setup(
         "mujoco-py",
         "opencv-python",
         "openvr",
+        "pillow",
         "pybullet==1.9.5",
         "pyquaternion",
         "hjson",
         "pyyaml",
         "gdown",
     ],
+    entry_points={
+        "console_scripts": [
+            "furnbench=furniture.benchmark.cli:main",
+        ]
+    },
 )

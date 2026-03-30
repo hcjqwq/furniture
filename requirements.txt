@@ -12,6 +12,7 @@ moviepy
 mujoco-py
 opencv-python
 openvr
+pillow
 pybullet==1.9.5
 pyquaternion
 hjson

@@ -1,0 +1,25 @@
+runner:
+  experiment_name: one_shot
+  log_dir: runs_one_shot
+  num_runs: 1
+
+agent:
+  model: doubao-seed-2-0-pro-260215
+  base_url: https://ark.cn-beijing.volces.com/api/v3
+  api_key_env: ARK_API_KEY
+  reasoning_effort: medium
+
+task:
+  target: chair_balser_0115
+  targets: []
+  all_targets: false
+  assets_path: furniture/env/models/assets/objects
+  base_dir: render_image
+  mode: graph_once
+  auto_generate: true
+  multi_round: false
+  max_steps: 1
+
+output:
+  save_jsonl: true
+  save_summary: true

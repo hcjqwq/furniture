@@ -26,6 +26,9 @@ render_image
 MUJOCO_LOG.TXT
 unity-xml
 unity-log
+runs_one_shot/
+runs_multi_step/
+run_compare/
 
 # Unity
 UnitySDK.log

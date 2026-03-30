@@ -27,9 +27,9 @@ Part ID:
 
 Rules:
 - Use the parts view ONLY to read part IDs and to map shapes to IDs.
-- Use the assembled view to decide which part is removable now and to infer its connections.
-- Do NOT invent unseen parts or IDs. If an ID cannot be confidently mapped, choose a different part.
-- Prefer removing a part that is on the exterior and minimally constrained as the first disassembly step.
+- Use the assembled view ONLY to infer direct part-to-part connections.
+- Do NOT invent unseen parts or IDs.
+- If uncertain about a relation, omit it rather than guessing.
 
 Output rules:
 - Only output JSON. No explanations, no extra text.
@@ -48,8 +48,9 @@ Return strictly in JSON format:
 }
 
 Constraints:
-- "remove_part_id" must be an integer ID that appears on the parts view, or null if not confident.
-- "connected_part_ids" must include ALL the parts that are directly connected to the removable part in the assembled view.
+- "remove_part_id" must be an integer ID that appears on the parts view, or null if not confident. Select the part that you are MOST CONFIDENT is removable right now.
+- "connected_part_ids" must include ALL the parts that are directly connected to the removable part in the assembled view. You MUST judge connections strictly by the red dots. List as many correct connections as possible to clarify the structure.
+- If the selected part ID cannot be confidently mapped from parts views, set "remove_part_id" to null.
 - Sort "connected_part_ids" ascending.
 - If "remove_part_id" is null, return empty arrays for the other fields.
 
@@ -278,6 +279,62 @@ def _validate_vlm_connections(vlm_json, graph):
     }
 
 
+def _normalize_step_edges(remove_id, connected_part_ids):
+    rid = int(remove_id)
+    conn_set = set()
+    for x in (connected_part_ids or []):
+        try:
+            cid = int(x)
+        except:
+            continue
+        if cid == rid:
+            continue
+        conn_set.add(cid)
+    conn = sorted(conn_set)
+    edges = []
+    for cid in conn:
+        a = min(rid, int(cid))
+        b = max(rid, int(cid))
+        if a != b:
+            edges.append([int(a), int(b)])
+    return conn, edges
+
+
+def _normalize_edge_pairs(edges):
+    out = set()
+    for e in (edges or []):
+        if not isinstance(e, (list, tuple)) or len(e) != 2:
+            continue
+        try:
+            a = int(e[0])
+            b = int(e[1])
+        except:
+            continue
+        if a == b:
+            continue
+        out.add((min(a, b), max(a, b)))
+    return out
+
+
+def _graph_check_from_edge_sets(given_edges_set, expected_edges_set):
+    same = set(given_edges_set) & set(expected_edges_set)
+    extra = set(given_edges_set) - set(expected_edges_set)
+    missing = set(expected_edges_set) - set(given_edges_set)
+    return {
+        "ok": bool((not extra) and (not missing)),
+        "score_triplet": [int(len(same)), int(len(extra)), int(len(missing))],
+        "expected_edges": [[int(a), int(b)] for a, b in sorted(expected_edges_set)],
+        "given_edges": [[int(a), int(b)] for a, b in sorted(given_edges_set)],
+        "missing_edges": [[int(a), int(b)] for a, b in sorted(missing)],
+        "extra_edges": [[int(a), int(b)] for a, b in sorted(extra)],
+        "num_same_edges": int(len(same)),
+        "num_extra_edges": int(len(extra)),
+        "num_missing_edges": int(len(missing)),
+        "num_gt_edges": int(len(expected_edges_set)),
+        "num_pred_edges": int(len(given_edges_set)),
+    }
+
+
 @dataclass
 class DisassemblyVlmAgent:
     model: str = "doubao-seed-2-0-pro-260215"
@@ -322,7 +379,17 @@ class DisassemblyVlmAgent:
             )
         return INIT_PROMPT + "\n\n" + TEXT_DOM + extra
 
-    def run(self, furniture_name, base_dir="render_image", generate=True, out_dir=None, multi_round=False, max_steps=20):
+    def run(
+        self,
+        furniture_name,
+        base_dir="render_image",
+        generate=True,
+        out_dir=None,
+        multi_round=False,
+        max_steps=20,
+        run_tag=None,
+        append_run_tag=True,
+    ):
         if generate:
             from furniture.gen import render_unity_states_optimized
 
@@ -336,15 +403,31 @@ class DisassemblyVlmAgent:
 
         base_out_dir = os.path.join(render_dir, "vlm") if out_dir is None else out_dir
         os.makedirs(base_out_dir, exist_ok=True)
-        run_tag = datetime.now().strftime("%Y%m%d_%H%M%S") + f"_{self.reasoning_effort}"
-        out_dir = os.path.join(base_out_dir, run_tag)
+        now_tag = datetime.now().strftime("%Y%m%d_%H%M%S") + f"_{self.reasoning_effort}"
+        run_tag = str(now_tag) if run_tag is None else str(run_tag)
+        if append_run_tag:
+            out_dir = os.path.join(base_out_dir, run_tag)
+        else:
+            out_dir = base_out_dir
         os.makedirs(out_dir, exist_ok=True)
+        ts = None
+        try:
+            parts = str(run_tag).split("_")
+            if len(parts) >= 2 and parts[0].isdigit() and parts[1].isdigit():
+                ts = parts[0] + "_" + parts[1]
+            elif len(parts) >= 1 and parts[0].isdigit():
+                ts = parts[0]
+        except Exception:
+            ts = None
+        if ts is None:
+            ts = datetime.now().strftime("%Y%m%d_%H%M%S")
         with open(os.path.join(out_dir, "run.json"), "w", encoding="utf-8") as f:
             json.dump(
                 {
                     "furniture_name": furniture_name,
                     "reasoning_effort": self.reasoning_effort,
-                    "timestamp": run_tag.split("_")[0] + "_" + run_tag.split("_")[1],
+                    "timestamp": str(ts),
+                    "run_tag": str(run_tag),
                     "multi_round": bool(multi_round),
                     "max_steps": int(max_steps),
                 },
@@ -386,6 +469,8 @@ class DisassemblyVlmAgent:
 
         if not multi_round:
             prompt = INIT_PROMPT + "\n\n" + TEXT_DOM
+            with open(os.path.join(out_dir, "prompt.txt"), "w", encoding="utf-8") as f:
+                f.write(prompt)
             response = client.responses.create(
                 model=self.model,
                 thinking={"type": "enabled"},
@@ -406,6 +491,7 @@ class DisassemblyVlmAgent:
                         ],
                     }
                 ],
+                max_output_tokens=131072
             )
             raw_path = os.path.join(out_dir, "raw_output.txt")
             with open(raw_path, "w") as f:
@@ -448,6 +534,7 @@ class DisassemblyVlmAgent:
 
         removed_ids = []
         removed_part_names = []
+        step_perceived_connections = []
 
         env = None
         try:
@@ -485,6 +572,8 @@ class DisassemblyVlmAgent:
                 os.makedirs(step_dir, exist_ok=True)
                 with open(os.path.join(step_dir, "prompt.json"), "w", encoding="utf-8") as f:
                     json.dump({"prompt": prompt}, f, ensure_ascii=False, indent=2)
+                with open(os.path.join(step_dir, "prompt.txt"), "w", encoding="utf-8") as f:
+                    f.write(prompt)
                 print(f"[VLM] removed={sorted(removed_ids)} remaining={remaining_ids}", flush=True)
                 response = client.responses.create(
                     model=self.model,
@@ -526,6 +615,8 @@ class DisassemblyVlmAgent:
                     )
                     with open(os.path.join(step_dir, "prompt_retry.json"), "w", encoding="utf-8") as f:
                         json.dump({"prompt": retry_prompt}, f, ensure_ascii=False, indent=2)
+                    with open(os.path.join(step_dir, "prompt_retry.txt"), "w", encoding="utf-8") as f:
+                        f.write(retry_prompt)
                     response2 = client.responses.create(
                         model=self.model,
                         thinking={"type": "enabled"},
@@ -574,6 +665,14 @@ class DisassemblyVlmAgent:
                 remove_id = result.get("remove_part_id", None)
                 remove_id = None if remove_id is None else int(remove_id)
                 if remove_id is None:
+                    step_perceived_connections.append(
+                        {
+                            "step": int(step_idx + 1),
+                            "remove_part_id": None,
+                            "connected_part_ids": [],
+                            "perceived_edges": [],
+                        }
+                    )
                     out_json = os.path.join(step_dir, "result.json")
                     with open(out_json, "w") as f:
                         json.dump(result, f, ensure_ascii=False, indent=2)
@@ -605,6 +704,19 @@ class DisassemblyVlmAgent:
                 with open(out_json, "w") as f:
                     json.dump(result, f, ensure_ascii=False, indent=2)
 
+                conn_ids_norm, edges_norm = _normalize_step_edges(
+                    remove_id,
+                    result.get("connected_part_ids", []),
+                )
+                step_perceived_connections.append(
+                    {
+                        "step": int(step_idx + 1),
+                        "remove_part_id": int(remove_id),
+                        "connected_part_ids": conn_ids_norm,
+                        "perceived_edges": edges_norm,
+                    }
+                )
+
                 removed_ids.append(int(remove_id))
                 if id_to_part_name:
                     removed_part_names.append(id_to_part_name[int(remove_id)])
@@ -624,10 +736,33 @@ class DisassemblyVlmAgent:
 
             final = {
                 "removed_part_ids": removed_ids,
+                "step_perceived_connections": step_perceived_connections,
                 "steps_dir": steps_dir,
                 "parts_2view": parts_merged,
                 "assembled_2view_initial": assembled_merged,
             }
+            given_edges_set = set()
+            for s in step_perceived_connections:
+                given_edges_set |= _normalize_edge_pairs(s.get("perceived_edges", []))
+            final["graph_edges"] = [[int(a), int(b)] for a, b in sorted(given_edges_set)]
+            if graph:
+                expected_edges_set = set()
+                for a, b in (edges or set()):
+                    ia = int(a)
+                    ib = int(b)
+                    if ia == ib:
+                        continue
+                    expected_edges_set.add((min(ia, ib), max(ia, ib)))
+                gc = _graph_check_from_edge_sets(given_edges_set, expected_edges_set)
+                gc.update(
+                    {
+                        "xml_path": xml_path,
+                        "part_id_mapping_path": mapping_path,
+                        "graph_num_nodes": int(len(graph)),
+                        "graph_num_edges": int(len(edges)),
+                    }
+                )
+                final["graph_check"] = gc
             summary_path = os.path.join(out_dir, "summary.json")
             with open(summary_path, "w") as f:
                 json.dump(final, f, ensure_ascii=False, indent=2)

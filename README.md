@@ -29,12 +29,14 @@ The IKEA Furniture Assembly environment provides:
 The structure of the repository:
 - `docs`: Detail documentation
 - `furniture`:
-  - `config`: Configuration files for the environments
-  - `env`: Envrionment code of the IKEA furniture assembly environment
-  - `util`: Utility code
-  - `demo_manual.py`: Script for testing the environment with keyboard control
-- `furniture-unity`: Unity code for the IKEA furniture assembly environment (excluded in this repo due to the size of files, instead download pre-built Unity app)
-- `method`: Reinforcement learning and imitation learning code (will be updated soon)
+  - `script_agent.py`: VLM 评测核心执行器
+  - `vlm_benchmark.py`: 原生评测入口（单/多家具）
+  - `benchmark/`: CHAIN风格统一框架层（config/runner/evaluation/cli）
+  - `gen.py`: 评测输入图像生成
+  - `get_segment.py`: 零件分割与ID映射
+  - `manual_steps.py`: 多步渲染辅助逻辑
+  - `env`: MuJoCo + Unity 环境实现
+  - `config`: 环境配置
 
 ## (0) Installation
 
@@ -54,81 +56,100 @@ pip install -e .
 See [`docs/installation.md`](docs/installation.md) for more detailed instruction and troubleshooting.<br/>
 If you are on a headless server, make sure you run a [virtual display](docs/installation.md#virtual-display-on-headless-machines) and use `--virtual_display` to specify the display number (e.g. :0 or :1).
 
+## (1) VLM Benchmark: 图像生成
 
-## (1) Human control
-You can use WASDQE keys for moving and IJKLUO keys for rotating an end-effector of an agent. SPACE and ENTER are closing and opening the gripper, respectively. C key will connect two aligned parts.
+VLM benchmark 使用 Unity 渲染 4 张图作为输入：
+- `parts_front.png` / `parts_side.png`：零件分离视图（带 ID 标号）
+- `assembled_front.png` / `assembled_side.png`：成品视图
 
+在仓库根目录（包含 `binary/` 的目录）下运行：
 ```bash
-python -m furniture.demo_manual
+python -m furniture.gen --target table_lack_0825
 ```
 
-## (2) Gym interface
-Gym interface for the IKEA Furniture Assembly environment is also provided. The environment parameters, such as furniture, background, and episode length, can be specified via parameters. (see `register` functions in [`furniture/env/__init__.py`](furniture/env/__init__.py).
-```py
-import gym
-import furniture
+输出默认保存到 `render_image/<furniture_name>/`。
 
-# make an environment
-env = gym.make('IKEASawyer-v0', furniture_name="table_lack_0825")
+## (2) VLM Benchmark: 评测运行
 
-done = False
-
-# reset environment
-observation = env.reset()
-
-while not done:
-    # simulate environment
-    observation, reward, done, info = env.step(env.action_space.sample())
-```
-
-## (3) Demonstration generation
-We provide the demonstration generation script for 10 furniture models.
-``` bash
-python -m furniture.env.furniture_sawyer_gen --furniture_name table_lack_0825 --start_count 0 --n_demos 100
-```
-
-## (4) Benchmarking
-
-We provide example commands for `table_lack_0825`. You can simply change the furniture name to test on other furniture models.
-For evaluation, you can add `--is_train False --num_eval 50` to the training command:
-
-### IL Training
-
-### BC
+设置 API key（默认读 `ARK_API_KEY`）后运行：
 ```bash
-python -m run --algo bc --run_prefix bc_table_lack_0825 --env IKEASawyerDense-v0 --furniture_name table_lack_0825 --demo_path demos/Sawyer_table_lack_0825
+export ARK_API_KEY="..."
+python -m furniture.vlm_benchmark --target table_lack_0825
 ```
 
-### GAIL
+批量评测（逗号分隔）：
 ```bash
-mpirun -np 32 python -m run --algo gail --run_prefix gail_table_lack_0825 --env IKEASawyerDense-v0 --furniture_name table_lack_0825 --demo_path demos/Sawyer_table_lack_0825
+python -m furniture.vlm_benchmark --targets table_lack_0825,table_dalom_0267
 ```
 
-### GAIL + PPO
+多轮拆解（每一步重新渲染当前成品视图）：
 ```bash
-mpirun -np 32 python -m run --algo gail --run_prefix gailppo_table_lack_0825 --env IKEASawyerDense-v0 --furniture_name table_lack_0825 --demo_path demos/Sawyer_table_lack_0825 --gail_env_reward 0.5
+python -m furniture.vlm_benchmark --target table_lack_0825 --multi --max_steps 20
 ```
 
-### RL Training
-
-### SAC
+一次测试（直接输出整张连接图）：
 ```bash
-python -m run --algo sac --run_prefix sac_table_lack_0825 --env IKEASawyerDense-v0 --furniture_name table_dockstra_0279
+python -m furniture.vlm_benchmark --target table_lack_0825 --mode graph_once
 ```
 
-### PPO
+每次运行会在 `vlm_benchmark_runs/<timestamp>/` 下输出：
+- `results.jsonl`：逐家具结果与逐步得分
+- `summary.json`：整体汇总
+- 单轮：`.../prompt.txt`
+- 多轮：`.../steps/step_k/prompt.txt`（重试时 `prompt_retry.txt`）
+
+## (3) CHAIN风格 Benchmark 框架调用
+
+为对齐 CHAIN 风格，仓库新增 `furniture.benchmark` 统一框架层，保留原始 VLM 执行逻辑不变：
+- `furniture/benchmark/core`：配置与结果数据结构
+- `furniture/benchmark/runner.py`：统一运行编排
+- `furniture/benchmark/evaluation`：指标汇总与导出
+- `furniture/benchmark/cli.py`：`run/benchmark/validate-config/quick-run/compare`
+- `eval_configs/vlm_one_shot.yaml`、`eval_configs/vlm_multi_step.yaml`：YAML 配置样例
+
+配置校验：
 ```bash
-mpirun -np 32 python -m run --algo ppo --run_prefix ppo_table_lack_0825 --env IKEASawyerDense-v0 --furniture_name table_dockstra_0279
+python -m furniture.benchmark.cli validate-config eval_configs/vlm_one_shot.yaml
 ```
+
+单次运行：
+```bash
+python -m furniture.benchmark.cli run --config eval_configs/vlm_multi_step.yaml
+```
+
+多次 benchmark：
+```bash
+python -m furniture.benchmark.cli benchmark --config eval_configs/vlm_multi_step.yaml --num-runs 3
+```
+
+快速运行（免 YAML）：
+```bash
+python -m furniture.benchmark.cli quick-run --target table_lack_0825 --multi --max-steps 20
+```
+
+图模式快速运行：
+```bash
+python -m furniture.benchmark.cli quick-run --target table_lack_0825 --mode graph_once
+```
+
+统一对比运行（自动生成 problem，并分别跑 one_shot / multi_step）：
+```bash
+python -m furniture.benchmark.cli compare --targets chair_balser_0115,table_lack_0825
+```
+
+输出目录为：
+- `logs/<experiment_name>_<timestamp>/results.jsonl`
+- `logs/<experiment_name>_<timestamp>/summary.json`
+- `logs/<experiment_name>_<timestamp>/runs/run_<k>/...`
 
 <br>
 
-## (5) Documentation
+## (4) Documentation
 See [documentation](docs/readme.md) for installation and configuration details.
 
 <br>
 
-## (6) References
+## (5) References
 Our Mujoco environment is developed based on Robosuite and Unity implementation from DoorGym-Unity is used.
 
 * Robosuite environment: https://github.com/StanfordVL/robosuite
@@ -137,7 +158,7 @@ Our Mujoco environment is developed based on Robosuite and Unity implementation 
 
 <br>
 
-## (7) Citation
+## (6) Citation
 ```
 @inproceedings{lee2021ikea,
   title={{IKEA} Furniture Assembly Environment for Long-Horizon Complex Manipulation Tasks},
