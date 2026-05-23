@@ -83,3 +83,12 @@ wandb/
 
 ## VSCode
 .vscode
+
+## Large binary assets (kept out to satisfy GitHub 100MB limit)
+binary/
+furniture/binary/
+*.resS
+*.assets
+binary.zip
+ubuntu_binary.zip
+*.zip
