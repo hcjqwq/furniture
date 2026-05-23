@@ -7,7 +7,7 @@ agent:
   model: doubao-seed-2-0-pro-260215
   base_url: https://ark.cn-beijing.volces.com/api/v3
   api_key_env: ARK_API_KEY
-  reasoning_effort: medium
+  reasoning_effort: high
 
 task:
   target: chair_balser_0115

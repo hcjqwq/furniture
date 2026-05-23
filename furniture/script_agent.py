@@ -77,6 +77,29 @@ def _encode_image(path):
         return base64.b64encode(f.read()).decode("utf-8")
 
 
+def _render_payload_to_text(payload):
+    out = []
+    for msg in payload:
+        role = msg.get("role", "").upper()
+        out.append(f"[{role}]")
+        content = msg.get("content", "")
+        if isinstance(content, str):
+            out.append(content)
+        elif isinstance(content, list):
+            for item in content:
+                item_type = item.get("type", "")
+                if item_type == "input_text":
+                    out.append(item.get("text", ""))
+                elif item_type == "input_image":
+                    url = item.get("image_url", "")
+                    if url.startswith("data:image"):
+                        out.append(f"[IMAGE_BASE64 len={len(url)}]")
+                    else:
+                        out.append(f"[IMAGE_URL {url}]")
+        out.append(f"[/{role}]\n")
+    return "\n".join(out)
+
+
 def _extract_json(text):
     if text is None:
         raise ValueError("Empty model output")
@@ -570,31 +593,85 @@ class DisassemblyVlmAgent:
                 prompt = self._prompt_with_state(removed_ids, remaining_ids if id_to_part_name else None)
                 step_dir = os.path.join(steps_dir, f"step_{step_idx+1}")
                 os.makedirs(step_dir, exist_ok=True)
+                
+                # 构建包含多轮完整历史的 payload
+                payload = []
+                # 遍历历史步，为每一步添加 user 和 assistant 的消息对
+                for hist_idx in range(step_idx):
+                    hist_dir = os.path.join(steps_dir, f"step_{hist_idx+1}")
+                    
+                    # 读取历史 prompt
+                    hist_prompt_path = os.path.join(hist_dir, "prompt.json")
+                    if os.path.exists(hist_prompt_path):
+                        with open(hist_prompt_path, "r", encoding="utf-8") as f:
+                            hist_prompt_data = json.load(f)
+                            # 兼容旧格式和新格式，如果保存的是 payload 列表，则提取最后一条 user message 的文本
+                            if isinstance(hist_prompt_data, list):
+                                hist_prompt = hist_prompt_data[-1]["content"][-1]["text"]
+                            else:
+                                hist_prompt = hist_prompt_data.get("prompt", "")
+                    else:
+                        continue
+                    
+                    # 读取历史使用的图片
+                    if hist_idx == 0:
+                        hist_assembled = assembled_merged
+                    else:
+                        hist_assembled = os.path.join(steps_dir, f"step_{hist_idx}", f"assembled_2view_step_{hist_idx}.png")
+                    
+                    # 历史 user message
+                    payload.append({
+                        "role": "user",
+                        "content": [
+                            {
+                                "type": "input_image",
+                                "image_url": f"data:image/png;base64,{_encode_image(parts_merged)}",
+                            },
+                            {
+                                "type": "input_image",
+                                "image_url": f"data:image/png;base64,{_encode_image(hist_assembled)}",
+                            },
+                            {"type": "input_text", "text": hist_prompt},
+                        ],
+                    })
+                    
+                    # 读取历史 assistant 核心结果
+                    hist_result_path = os.path.join(hist_dir, "response_json.json")
+                    if os.path.exists(hist_result_path):
+                        with open(hist_result_path, "r", encoding="utf-8") as f:
+                            hist_result = json.load(f)
+                        payload.append({
+                            "role": "assistant",
+                            "content": json.dumps(hist_result, ensure_ascii=False)
+                        })
+                
+                # 添加当前步 user message
+                payload.append({
+                    "role": "user",
+                    "content": [
+                        {
+                            "type": "input_image",
+                            "image_url": f"data:image/png;base64,{_encode_image(parts_merged)}",
+                        },
+                        {
+                            "type": "input_image",
+                            "image_url": f"data:image/png;base64,{_encode_image(current_assembled)}",
+                        },
+                        {"type": "input_text", "text": prompt},
+                    ],
+                })
+
                 with open(os.path.join(step_dir, "prompt.json"), "w", encoding="utf-8") as f:
-                    json.dump({"prompt": prompt}, f, ensure_ascii=False, indent=2)
+                    json.dump(payload, f, ensure_ascii=False, indent=2)
                 with open(os.path.join(step_dir, "prompt.txt"), "w", encoding="utf-8") as f:
-                    f.write(prompt)
+                    f.write(_render_payload_to_text(payload))
+                
                 print(f"[VLM] removed={sorted(removed_ids)} remaining={remaining_ids}", flush=True)
                 response = client.responses.create(
                     model=self.model,
                     thinking={"type": "enabled"},
                     reasoning={"effort": self.reasoning_effort},
-                    input=[
-                        {
-                            "role": "user",
-                            "content": [
-                                {
-                                    "type": "input_image",
-                                    "image_url": f"data:image/png;base64,{_encode_image(parts_merged)}",
-                                },
-                                {
-                                    "type": "input_image",
-                                    "image_url": f"data:image/png;base64,{_encode_image(current_assembled)}",
-                                },
-                                {"type": "input_text", "text": prompt},
-                            ],
-                        }
-                    ],
+                    input=payload,
                 )
                 raw_path = os.path.join(step_dir, "raw_output.txt")
                 with open(raw_path, "w") as f:
@@ -615,28 +692,31 @@ class DisassemblyVlmAgent:
                     )
                     with open(os.path.join(step_dir, "prompt_retry.json"), "w", encoding="utf-8") as f:
                         json.dump({"prompt": retry_prompt}, f, ensure_ascii=False, indent=2)
+                    
+                    retry_payload = payload.copy()
+                    retry_payload[-1] = {
+                        "role": "user",
+                        "content": [
+                            {
+                                "type": "input_image",
+                                "image_url": f"data:image/png;base64,{_encode_image(parts_merged)}",
+                            },
+                            {
+                                "type": "input_image",
+                                "image_url": f"data:image/png;base64,{_encode_image(current_assembled)}",
+                            },
+                            {"type": "input_text", "text": retry_prompt},
+                        ],
+                    }
+                    
                     with open(os.path.join(step_dir, "prompt_retry.txt"), "w", encoding="utf-8") as f:
-                        f.write(retry_prompt)
+                        f.write(_render_payload_to_text(retry_payload))
+                        
                     response2 = client.responses.create(
                         model=self.model,
                         thinking={"type": "enabled"},
                         reasoning={"effort": self.reasoning_effort},
-                        input=[
-                            {
-                                "role": "user",
-                                "content": [
-                                    {
-                                        "type": "input_image",
-                                        "image_url": f"data:image/png;base64,{_encode_image(parts_merged)}",
-                                    },
-                                    {
-                                        "type": "input_image",
-                                        "image_url": f"data:image/png;base64,{_encode_image(current_assembled)}",
-                                    },
-                                    {"type": "input_text", "text": retry_prompt},
-                                ],
-                            }
-                        ],
+                        input=retry_payload,
                     )
                     with open(os.path.join(step_dir, "raw_output_retry.txt"), "w", encoding="utf-8") as f:
                         f.write(str(response2))

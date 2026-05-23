@@ -45,8 +45,7 @@ furniture-unity/.vs
 furniture-unity/Assembly-CSharp-Editor.csproj
 furniture-unity/*.csproj
 /binary
-
-
+/furniture/binary
 # Python
 ## Byte-compiled / optimized / DLL files
 __pycache__/
